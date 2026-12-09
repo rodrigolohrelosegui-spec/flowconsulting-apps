@@ -78,6 +78,22 @@
   #B .grid>div:first-child,#C .grid>div:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
   #B .sub,#C .sub{text-align:center} #B .meta{justify-content:center}
 
+
+  /* ===== Cuerpo claro estilo Jeremy, cajas oscuras ===== */
+  .light{background:#fff;color:#1A2530}
+  .light .sec{border-top:0}
+  .light .sec:nth-of-type(even){box-shadow:0 0 0 100vmax #F2F4F3;clip-path:inset(0 -100vmax);background:#F2F4F3}
+  .light .sec h2{color:#0B1A22}
+  .light .sec .lead,.light .tag-step{color:#6B7785}
+  .light .card,.light .col{background:#07131A;border-color:#07131A;color:#fff}
+  .light .card p{color:rgba(255,255,255,.75)}
+  .light .col.hi{background:#07131A;border:1.5px solid var(--cyan)}
+  .light .faq div{border-color:rgba(0,0,0,.1)} .light .faq p{color:#3A4854!important}
+  .light .ph{color:#6B7785;border-color:rgba(0,0,0,.25)}
+  .light .card .ph,.light .col .ph{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.3)}
+  .light .micro{color:#6B7785}
+  .caps{text-transform:uppercase;letter-spacing:.01em}
+  .eyebrow{text-transform:none;letter-spacing:.02em;font-size:15px}
   /* ===== Secciones (template) ===== */
   .sec{padding:72px 0;border-top:1px solid var(--line);text-align:center}
   .sec h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
@@ -117,9 +133,9 @@
 
 <!-- Mismo flow en A/B/C: solo cambia el copy -->
 <section class="variant hero" id="A"><div class="wrap inner">
-  <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
-  <h1>Del caos a la claridad <span class="serif">antes de Navidad.</span></h1>
-  <p class="sub">Diseña tu 2027 en una mañana. Tu estrategia completa en una sola página, para construir una vida y un negocio del que no estás tratando de escapar.</p>
+  <span class="eyebrow"><span class="dot"></span>Del caos a la claridad antes de Navidad</span>
+  <h1 class="caps">Diseña tu 2027<span class="serif">en una mañana.</span></h1>
+  <p class="sub"><span class="nw">Tu estrategia y rediseño de negocio completo</span> <span class="nw">en una sola página.</span></p>
   <div class="meta">
     <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
     <span class="chip"><b>2 horas</b> en vivo por Zoom con Rodrigo</span>
@@ -154,7 +170,7 @@
 
 
 <!-- ===== Flow común a A/B/C (template para llenar) ===== -->
-<div class="wrap">
+<div class="light"><div class="wrap">
 <section class="sec"><span class="tag-step">2 · Antes y después</span>
   <h2><span class="ph">Headline de la sección</span></h2>
   <div class="cols">
@@ -216,7 +232,7 @@
 <section class="sec" id="registro"><span class="tag-step">9 · Cierre</span>
   <h2><span class="ph">Headline de cierre</span></h2>
   <a class="cta" href="#registro">Apartar mi lugar →</a><div class="micro">Martes 15 dic · 2 horas · Gratis</div></section>
-</div>
+</div></div>
 
 <script>
   const q=new URLSearchParams(location.search);
