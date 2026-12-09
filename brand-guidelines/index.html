@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Brand Guidelines · Flow Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --aqua:#5FE8D7; --dark:#07131A; --dark-2:#0B1A22; --dark-3:#0F2530;
+    --lime:#C6F432; --vermilion:#E8452C;
+    --text:#fff; --soft:rgba(255,255,255,.78); --muted:rgba(255,255,255,.5); --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;font-weight:400;background:var(--dark);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 20px 80px}
+  header p{color:var(--muted);margin:6px 0 0;font-size:14px}
+  h1{font-weight:500;font-size:32px;letter-spacing:-.01em;margin:0}
+  h2{font-weight:500;font-size:20px;margin:56px 0 6px;display:flex;align-items:baseline;gap:12px}
+  h2 small{font-weight:400;font-size:13px;color:var(--muted)}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--soft)}
+  .t-regla{border-color:rgba(95,232,215,.4);color:var(--aqua)}
+  .t-nunca{border-color:rgba(232,69,44,.5);color:#ff8a76}
+  .t-pend{border-color:rgba(255,255,255,.25);color:var(--muted)}
+  .t-sug{border-color:rgba(198,244,50,.4);color:var(--lime)}
+  .item{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+  .id{font-size:13px;font-weight:500;color:var(--muted);padding-top:2px}
+  .item p{margin:4px 0 0;color:var(--soft);font-size:15px}
+  .item .src{font-size:12px;color:var(--muted);margin-top:6px}
+  .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .head b{font-weight:500}
+  .swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+  .sw{width:150px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+  .sw div{height:64px}
+  .sw span{display:block;padding:8px 10px;color:var(--soft)}
+  .demo{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--dark-2)}
+  .arrow{font-weight:500;font-size:18px}
+  .x{text-decoration:line-through;color:var(--muted)}
+  a{color:var(--aqua)}
+</style>
+</head>
+<body><div class="wrap">
+
+<header>
+  <h1>Brand Guidelines · Flow Consulting</h1>
+  <p>Documento vivo. Cada feedback de Rodrigo se agrega aquí. Para pedir un cambio, di el número (ej. "C2 no").</p>
+  <div class="legend">
+    <span class="tag t-regla">Regla</span><span class="tag t-nunca">Nunca</span>
+    <span class="tag t-sug">Sugerencia (sin aprobar)</span><span class="tag t-pend">Pendiente de definir</span>
+  </div>
+  <p style="margin-top:18px;color:var(--soft);font-size:14px">Tres partes: <b>Base</b> (aplica a todo), <b>Apps internas</b> y <b>Landing pages</b>. Si una regla de Apps o Landings choca con la Base, gana la específica.</p>
+</header>
+
+<h2 style="font-size:26px;margin-top:64px">Base · aplica a todo</h2>
+<h2>Colores <small>C</small></h2>
+<p class="lead">Lo único confirmado por Rodrigo es el aqua de Flow Consulting y las flechas del tracker.</p>
+
+<div class="item"><div class="id">C1</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Aqua Flow Consulting como color de marca</b></div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#5FE8D7"></div><span>Aqua · #5FE8D7</span></div>
+    <div class="sw"><div style="background:#07131A;border-bottom:1px solid var(--line)"></div><span>Fondo oscuro · #07131A</span></div>
+  </div>
+  <div class="src">Tracker, 9 dic 2026: "Usa el azul aqua de Flow Consulting". El fondo oscuro viene del repo; no está confirmado.</div>
+</div></div>
+
+<div class="item"><div class="id">C2</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Subió = verde limón · Bajó = rojo bermellón</b></div>
+  <div class="demo"><span class="arrow" style="color:var(--lime)">▲ 4.2</span> &nbsp;&nbsp; <span class="arrow" style="color:var(--vermilion)">▼ 3.1</span></div>
+  <div class="src">Tracker, 9 dic 2026. Solo para comparar contra el promedio.</div>
+</div></div>
+
+<div class="item"><div class="id">C3</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>No agregar colores para codificar cosas sin preguntar</b></div>
+  <p>Default blanco y grises. El aqua solo para lo seleccionado, lo de hoy o el CTA.</p>
+  <div class="src">Feedback de la app Founder Flow OS.</div>
+</div></div>
+
+<div class="item"><div class="id">C4</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Gráficas de varias líneas: tonos cercanos al aqua</b></div>
+  <p>Verdes, morados y tonos alrededor del aqua; no colores muy separados.</p>
+  <div class="src">Tracker, 9 dic 2026.</div>
+</div></div>
+
+<h2>Tipografía <small>T</small></h2>
+
+<div class="item"><div class="id">T1</div><div>
+  <div class="head"><span class="tag t-nunca">Nunca</span><b>Títulos súper bold (peso 800–900)</b></div>
+  <div class="demo"><span style="font-family:Inter;font-weight:800;font-size:26px;letter-spacing:-.03em" class="x">Del caos a la claridad</span></div>
+  <div class="src">Landing Workshop 2027, 9 dic 2026: "esas letras tan bold que odio".</div>
+</div></div>
+
+<div class="item"><div class="id">T2</div><div>
+  <div class="head"><span class="tag t-pend">Pendiente</span><b>Familia tipográfica y pesos de títulos</b></div>
+  <p>Falta una referencia visual de Rodrigo. Abajo, una muestra para elegir.</p>
+  <div class="demo">
+    <div style="font-weight:300;font-size:26px">300 · Del caos a la claridad</div>
+    <div style="font-weight:400;font-size:26px">400 · Del caos a la claridad</div>
+    <div style="font-weight:500;font-size:26px">500 · Del caos a la claridad</div>
+  </div>
+</div></div>
+
+<h2>Layout <small>L</small></h2>
+
+<div class="item"><div class="id">L1</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>No desperdiciar espacio</b></div>
+  <p>Compacto e intuitivo, inspirado en la app de Whoop. Nada gigante que no aporte.</p>
+  <div class="src">Tracker, 9 dic 2026: "Desperdicias mucho espacio".</div>
+</div></div>
+
+<div class="item"><div class="id">L2</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Sin paja</b></div>
+  <p>Cada elemento tiene que ganarse su lugar. Si sobra, se quita.</p>
+  <div class="src">Tracker, 9 dic 2026: "Me estás agregando mucha paja".</div>
+</div></div>
+
+<div class="item"><div class="id">L3</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Revisar en celular, iPad y desktop</b></div>
+  <p>Todo lo que se diseña se revisa en los tres tamaños.</p>
+  <div class="src">9 dic 2026.</div>
+</div></div>
+
+<h2>Copy <small>X</small></h2>
+
+<div class="item"><div class="id">X1</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Clear, not clever · cero AI slop</b></div>
+  <p>Directo, sin relleno, sin frases de gurú ni "lo que nadie te dice".</p>
+</div></div>
+
+<div class="item"><div class="id">X2</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Persuadir sin prometer</b></div>
+  <p>Tono escrito de carta (estilo Heimer), no sus frases habladas. Nunca "no garantizamos".</p>
+</div></div>
+
+<div class="item"><div class="id">X3</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Español mexicano · "Flow Consulting" completo</b></div>
+  <p>Tú / quieres / puedes. Nunca "Flow" a secas.</p>
+</div></div>
+
+<div class="item"><div class="id">X4</div><div>
+  <div class="head"><span class="tag t-regla">Regla</span><b>Headlines: Rodrigo los escribe</b></div>
+  <p>Claude saca referencias (títulos y promesas reales de otros), Rodrigo escribe. Nada de listas largas.</p>
+  <div class="src">Workshop 2027, 9 dic 2026.</div>
+</div></div>
+
+
+<h2 style="font-size:26px;margin-top:72px">Apps internas <small>A · inspiradas en Whoop · aprobadas 9 dic 2026 (tracker)</small></h2>
+<p class="lead">Herramientas que usamos Rodrigo y el equipo: trackers, dashboards, Flow OS.</p>
+
+<div class="item"><div class="id">A1</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Fondo oscuro, como Whoop</b></div></div></div>
+<div class="item"><div class="id">A2</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Lo que hay que llenar se abre solo</b></div><p>Si falta contestar, la app abre directo esa vista. Pregunta por "ayer" por default (desde las 8 pm, por hoy).</p></div></div>
+<div class="item"><div class="id">A3</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Guardado automático, sin botón "Guardar"</b></div><p>Preguntas en renglones, no una tarjeta por pregunta.</p></div></div>
+<div class="item"><div class="id">A4</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Constancia: fila de 7 días con palomita aqua</b></div>
+  <div class="demo" style="display:flex;gap:8px;align-items:center">
+    <span style="width:22px;height:22px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;color:var(--dark);font-size:12px">✓</span>
+    <span style="width:22px;height:22px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;color:var(--dark);font-size:12px">✓</span>
+    <span style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line)"></span>
+    <span style="margin-left:14px;font-size:12px;color:var(--muted)">🔥 2</span></div>
+  <p>Racha con fueguito, sutil y en gris. Nada de verde.</p></div></div>
+<div class="item"><div class="id">A5</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Métrica = número grande, flechita y promedio chiquito abajo</b></div>
+  <div class="demo"><span style="font-size:28px;font-weight:400">4.2</span> <span style="color:var(--lime)">▲</span><div style="font-size:12px;color:var(--muted)">prom. 3.7</div></div>
+  <p>Flechas según C2. Al pasar el mouse se explica qué es la métrica.</p></div></div>
+<div class="item"><div class="id">A6</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Gráficas estilo Whoop</b></div><p>Varias líneas en tonos cercanos al aqua (C4) · número encima de cada punto · frase con promedio y % vs. periodo anterior · flechas ‹ › para moverse · al pasar el mouse, los valores del día · vista de año con la línea diaria tenue y una rayita del promedio mensual.</p></div></div>
+<div class="item"><div class="id">A7</div><div><div class="head"><span class="tag t-nunca">Nunca</span><b>Anillos grandes ni bloques grandotes arriba</b></div><p>"Lo de arriba está muy grandote." Lo de arriba va compacto.</p></div></div>
+<div class="item"><div class="id">A8</div><div><div class="head"><span class="tag t-nunca">Nunca</span><b>Agregar capas extra (pastillas, vistas nuevas) sin que las pida</b></div><p>"Estaba mejor antes... me estás agregando mucha paja." Si hay muchas métricas, se agrupan por ámbito en pestañas.</p></div></div>
+
+<h2 style="font-size:26px;margin-top:72px">Landing pages <small>P · páginas públicas que convierten</small></h2>
+<p class="lead">Misma colorimetría y principios de la Base. Aquí van solo las excepciones.</p>
+
+<div class="item"><div class="id">P1</div><div><div class="head"><span class="tag t-sug">Sugerencia</span><b>Fondo blanco o claro</b></div><p>Típicamente el blanco convierte mejor. El aqua queda para el CTA y acentos. Por probar en el Workshop 2027.</p><div class="src">Rodrigo, 9 dic 2026: "A lo mejor hay excepciones para landing pages".</div></div></div>
+<div class="item"><div class="id">P2</div><div><div class="head"><span class="tag t-regla">Regla</span><b>Test A/B/C con selector de versión y de dispositivo</b></div><p>Mientras se diseña, la landing lleva botones A · B · C y Desktop · iPad · Celular.</p></div></div>
+<div class="item"><div class="id">P3</div><div><div class="head"><span class="tag t-pend">Pendiente</span><b>Arquitectura de secciones (columnas, diagramas)</b></div><p>Se define después de elegir el hero.</p></div></div>
+
+<h2 style="font-size:26px;margin-top:72px">Referencias</h2>
+<h2>Referencias <small>R</small></h2>
+
+<div class="item"><div class="id">R1</div><div>
+  <div class="head"><span class="tag t-regla">Referencia</span><b><a href="https://www.jeremyhaynesai.com/" target="_blank">jeremyhaynesai.com</a></b></div>
+  <p>Usada para la paleta del tracker.</p>
+</div></div>
+
+<div class="item"><div class="id">R2</div><div>
+  <div class="head"><span class="tag t-regla">Referencia</span><b>App de Whoop</b></div>
+  <p>Intuitiva, compacta, números grandes con su promedio chiquito abajo.</p>
+</div></div>
+
+<div class="item"><div class="id">R3</div><div>
+  <div class="head"><span class="tag t-regla">Diagramas</span><b><a href="https://flowconsulting.co/ciclo" target="_blank">flowconsulting.co/ciclo</a> y <a href="https://flowconsulting.co/funnel" target="_blank">/funnel</a></b></div>
+  <p>Referencia para diagramas y sus colores. Lo demás de esas páginas se puede cambiar.</p></div></div>
+<div class="item"><div class="id">R4</div><div>
+  <div class="head"><span class="tag t-regla">Cajas y conversión</span><b>Jeremy Haynes manda en landings</b></div>
+  <p>Estructura de secciones, cajas y bloques de venta: obedecer a Jeremy (sabe más de conversión).</p></div></div>
+<div class="item"><div class="id">R5</div><div>
+  <div class="head"><span class="tag t-pend">Pendiente</span><b>Página de faciales/belleza (versión clara)</b></div>
+  <p>Referencia para la versión en fondo claro. Falta ubicar el link.</p></div></div>
+<div class="item"><div class="id">R6</div><div>
+  <div class="head"><span class="tag t-nunca">Solo copy</span><b>Scalable y Scott Oldford</b></div>
+  <p>Benchmark de copy, NO de diseño.</p></div></div>
+
+</div></body>
+</html>

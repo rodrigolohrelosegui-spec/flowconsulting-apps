@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Workshop 2027 · Flow Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cyan:#5FE8D7; --cyan-mid:#14B8A6; --cyan-soft:rgba(95,232,215,.10); --border-cyan:rgba(95,232,215,.30);
+    --dark:#07131A; --dark-2:#0B1A22; --dark-3:#0F2530;
+    --on-dark:#fff; --soft:rgba(255,255,255,.80); --muted:rgba(255,255,255,.55); --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--on-dark);background:var(--dark);
+    background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(95,232,215,.14),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(20,184,166,.08),transparent 70%);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6}
+  .switch{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px;background:rgba(7,19,26,.85);
+    border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+  .switch button{font:600 13px Inter;color:var(--muted);background:none;border:0;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .switch button.on{background:var(--cyan);color:var(--dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:90px 0 60px}
+  .variant{display:none} .variant.on{display:block}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid var(--border-cyan);background:var(--cyan-soft);
+    padding:8px 14px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:22px 0 0}
+  .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--cyan)}
+  .sub{color:var(--soft);font-size:clamp(17px,2vw,20px);max-width:640px;margin:24px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .chip{font-size:14px;color:var(--soft);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:9px 14px;border-radius:10px}
+  .chip b{color:#fff}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;background:var(--cyan);color:var(--dark);
+    font-weight:600;font-size:17px;padding:18px 28px;border-radius:12px;text-decoration:none;
+    box-shadow:0 10px 40px rgba(95,232,215,.25);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+  .micro{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* A — centrado, headline gigante */
+  #A .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
+  #A h1{font-size:clamp(44px,8vw,96px)}
+  #A .sub{text-align:center}
+  #A .meta{justify-content:center}
+
+  /* B — split con la "página" del plan */
+  #B .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  #B h1{font-size:clamp(40px,5.6vw,68px)}
+  .page{background:linear-gradient(180deg,var(--dark-3),var(--dark-2));border:1px solid var(--line);border-radius:18px;
+    padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+  .page .ph{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .page h3{margin:14px 0 18px;font-size:22px;font-weight:500}
+  .rows{display:grid;gap:10px}
+  .row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
+  .row .n{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--dark);background:var(--cyan)}
+  .row b{display:block;font-size:15px} .row span{font-size:13px;color:var(--muted)}
+
+  /* C — editorial con reloj de 2 horas */
+  #C .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  #C h1{font-size:clamp(46px,7vw,88px)}
+  .big2h{font-weight:300;font-size:clamp(120px,18vw,220px);line-height:.85;letter-spacing:-.06em;
+    background:linear-gradient(180deg,#fff,rgba(95,232,215,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .clock{border-left:1px solid var(--line);padding-left:32px}
+  .clock p{color:var(--soft);margin:10px 0 0;font-size:16px}
+  .ticks{display:flex;gap:6px;margin-top:22px}
+  .ticks i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .ticks i.f{background:var(--cyan)}
+
+  @media(max-width:860px){
+    #B .grid,#C .grid{grid-template-columns:1fr;gap:40px}
+    .page{transform:none}
+    .clock{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}
+    .hero{padding-top:80px}
+  }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button>
+  <span style="width:1px;background:var(--line);margin:4px 4px"></span>
+  <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
+</div>
+<div id="stage" style="display:none;position:fixed;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
+  <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
+</div>
+
+<!-- ============ A ============ -->
+<section class="variant hero" id="A"><div class="wrap inner">
+  <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+  <h1>Del caos a la claridad<br><span class="serif">antes de Navidad.</span></h1>
+  <p class="sub">Diseña tu 2027 en una mañana. Tu estrategia completa en una sola página, para construir una vida y un negocio del que no estás tratando de escapar.</p>
+  <div class="meta">
+    <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
+    <span class="chip"><b>2 horas</b> en vivo por Zoom</span>
+    <span class="chip">Te llevas <b>tu plan en 1 página</b></span>
+  </div>
+  <a class="cta" href="#registro">Quiero mi lugar →</a>
+  <div class="micro">Cupo limitado · Trae una libreta</div>
+</div></section>
+
+<!-- ============ B ============ -->
+<section class="variant hero" id="B"><div class="wrap grid">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+    <h1>Tu estrategia completa de 2027 <span class="serif">en una sola página.</span></h1>
+    <p class="sub">Tu plan de 2027, claridad de hacia dónde van los negocios digitales y cómo implementar IA de la forma correcta. Para construir una vida y un negocio del que no estás tratando de escapar.</p>
+    <div class="meta">
+      <span class="chip"><b>Martes 15 dic</b></span>
+      <span class="chip"><b>2 horas</b> · Zoom</span>
+    </div>
+    <a class="cta" href="#registro">Diseñar mi 2027 →</a>
+    <div class="micro">Gratis · Cupo limitado</div>
+  </div>
+  <div class="page">
+    <div class="ph"><span>Mi 2027 en Flow</span><span>1 / 1</span></div>
+    <h3>Las 4R</h3>
+    <div class="rows">
+      <div class="row"><span class="n">1</span><div><b>Reflexión</b><span>Lo que lograste y lo que aprendiste de lo difícil</span></div></div>
+      <div class="row"><span class="n">2</span><div><b>Recarga</b><span>Qué sueltas, qué empiezas, qué sostienes</span></div></div>
+      <div class="row"><span class="n">3</span><div><b>Re-enfoque</b><span>Dinero · Libertad · Impacto · Estado</span></div></div>
+      <div class="row"><span class="n">4</span><div><b>Ritmo</b><span>Cómo lo sostienes sin quemarte</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ C ============ -->
+<section class="variant hero" id="C"><div class="wrap grid">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+    <h1>Dame dos horas <span class="serif">y diseñamos tu 2027.</span></h1>
+    <p class="sub">Un workshop para emprendedores digitales que quieren diseñar una vida y escalar un negocio del que no están tratando de escapar.</p>
+    <a class="cta" href="#registro">Apartar mis 2 horas →</a>
+    <div class="micro">Martes 15 dic · En vivo por Zoom · Gratis</div>
+  </div>
+  <div class="clock">
+    <div class="big2h">2h</div>
+    <p>Para salir con tu estrategia completa de 2027 en una sola página.</p>
+    <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+    <p style="font-size:13px;color:var(--muted)">Reflexión · Recarga · Re-enfoque · Ritmo</p>
+  </div>
+</div></section>
+
+<script>
+  const q=new URLSearchParams(location.search);
+  const inFrame=q.get('frame')==='1';
+  const vBtns=[...document.querySelectorAll('[data-v]')], dBtns=[...document.querySelectorAll('[data-d]')];
+  const sizes={ipad:[820,1180],phone:[390,844]};
+  let cur=(q.get('v')||'A').toUpperCase(), dev=q.get('d')||'desktop';
+  function render(){
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));
+    vBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
+    dBtns.forEach(b=>b.classList.toggle('on',b.dataset.d===dev));
+    const stage=document.getElementById('stage'), fr=document.getElementById('frame');
+    if(dev==='desktop'){stage.style.display='none';document.body.style.overflow='';}
+    else{
+      const [w,h]=sizes[dev];
+      fr.style.width=(w+20)+'px'; fr.style.height=(h+20)+'px';
+      fr.src=location.pathname+'?frame=1&v='+cur;
+      stage.style.display='block';document.body.style.overflow='hidden';
+    }
+    if(!inFrame) history.replaceState(null,'','?v='+cur+'&d='+dev);
+  }
+  vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
+  dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
+  if(inFrame){document.querySelector('.switch').remove();document.getElementById('stage').remove();
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));}
+  else render();
+</script>
+</body>
+</html>
