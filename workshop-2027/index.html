@@ -101,6 +101,14 @@
   .giro{max-width:680px;margin:0 auto}
   .giro p{font-size:19px;line-height:1.7;color:#3A4854;margin:0 0 16px;text-wrap:balance}
   .giro .bar{width:48px;height:3px;background:var(--cyan);border-radius:2px;margin:0 auto 26px}
+
+  .sec{position:relative}
+  .guide{position:absolute;left:-210px;top:76px;width:180px;text-align:left;font-size:12px;line-height:1.5;color:#8A949E;
+    border-left:2px solid var(--cyan);padding:2px 0 2px 10px;font-family:Inter,sans-serif}
+  .guide b{display:block;color:#5B6670;font-weight:600;margin-bottom:2px}
+  .guide i{display:block;font-style:normal;color:#A3ACB4;margin-top:4px}
+  body.noguides .guide{display:none}
+  @media(max-width:1460px){.guide{position:static;width:auto;max-width:520px;margin:0 auto 18px;border-left:0;border-top:2px solid var(--cyan);padding:8px 0 0;text-align:center}}
   /* ===== Secciones (template) ===== */
   .sec{padding:72px 0;border-top:1px solid var(--line);text-align:center}
   .sec h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
@@ -133,6 +141,8 @@
   <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
   <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
+  <span style="width:1px;background:var(--line);margin:4px 4px"></span>
+  <button id="gbtn" class="on">Guías</button>
 </div>
 <div id="stage" style="display:none;position:fixed;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
   <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
@@ -181,7 +191,7 @@
 
 <!-- ===== Flow común a A/B/C (template para llenar) ===== -->
 <div class="light"><div class="wrap">
-<section class="sec"><span class="tag-step">2 · Historia</span>
+<section class="sec"><aside class="guide"><b>Historia</b>Dolor de 2026 contado como carta corta. Que se reconozcan.<i>Ej: "En enero hiciste un plan…"</i></aside>
   <h2>Ya sabes cómo termina este año.</h2>
   <div class="story">
     <p>Diciembre se va volando. Siempre.</p>
@@ -193,7 +203,7 @@
     <p class="strong">El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</p>
   </div></section>
 
-<section class="sec"><span class="tag-step">3 · Giro</span>
+<section class="sec"><aside class="guide"><b>Giro</b>Abre la posibilidad: 2027 puede ser diferente.<i>Ej: "¿Y si este enero arrancas con claridad?"</i></aside>
   <div class="giro"><div class="bar"></div>
   <h2>Pero 2027 puede ser diferente.</h2>
   <p>¿Y si este enero arrancas con claridad, no con caos?<br>¿Y si 2027 fuera más simple?</p>
@@ -201,14 +211,14 @@
   <p class="strong" style="color:#0B1A22;font-weight:500">Este puede ser el año en el que cambies el caos por claridad,<br>ritmo, flow, momentum y crecimiento exponencial.</p>
   </div></section>
 
-<section class="sec"><span class="tag-step">4 · Antes y después</span>
+<section class="sec"><aside class="guide"><b>Antes y después</b>Dolor vs. deseo en pares, mismo orden.<i>Ej: "Todo dependía de ti" → "Tu equipo sabe qué hacer"</i></aside>
   <h2><span class="ph">Headline de la sección</span></h2>
   <div class="cols">
     <div class="col"><h3>2026</h3><ul><li><span class="ph">Dolor 1</span></li><li><span class="ph">Dolor 2</span></li><li><span class="ph">Dolor 3</span></li><li><span class="ph">Dolor 4</span></li></ul></div>
     <div class="col hi"><h3>2027</h3><ul><li><span class="ph">Deseo 1</span></li><li><span class="ph">Deseo 2</span></li><li><span class="ph">Deseo 3</span></li><li><span class="ph">Deseo 4</span></li></ul></div>
   </div></section>
 
-<section class="sec"><span class="tag-step">3 · Para quién es</span>
+<section class="sec"><aside class="guide"><b>Para quién es</b>Que el cliente ideal diga "soy yo".<i>Ej: "Tienes un negocio de alto valor y…"</i></aside>
   <h2>Es para ti si…</h2>
   <div class="grid3">
     <div class="card"><b><span class="ph">Perfil 1</span></b><p>Descripción en una oración.</p></div>
@@ -216,7 +226,7 @@
     <div class="card"><b><span class="ph">Perfil 3</span></b><p>Descripción en una oración.</p></div>
   </div></section>
 
-<section class="sec"><span class="tag-step">4 · Cómo funciona (diagrama pendiente)</span>
+<section class="sec"><aside class="guide"><b>Cómo funciona</b>Los pasos del workshop. Diagrama pendiente.<i>Ej: Reflexión · Recarga · Re-enfoque · Ritmo</i></aside>
   <h2><span class="ph">Headline del método</span></h2>
   <div class="grid4">
     <div class="card"><b><span class="ph">Paso 1</span></b><p>Qué haces en una oración.</p></div>
@@ -225,7 +235,7 @@
     <div class="card"><b><span class="ph">Paso 4</span></b><p>Qué haces en una oración.</p></div>
   </div></section>
 
-<section class="sec"><span class="tag-step">5 · Lo que te llevas</span>
+<section class="sec"><aside class="guide"><b>Lo que te llevas</b>Entregables tangibles + botón.<i>Ej: "Tu plan 2027 en una página"</i></aside>
   <h2><span class="ph">Headline de entregables</span></h2>
   <div class="grid3">
     <div class="card"><b><span class="ph">Entregable 1</span></b><p>Descripción del entregable en una oración.</p></div>
@@ -234,7 +244,7 @@
   </div>
   <div style="margin-top:36px"><a class="cta" href="#registro">Quiero mi lugar →</a><div class="micro">Martes 15 dic · 2 horas · Gratis</div></div></section>
 
-<section class="sec"><span class="tag-step">6 · Quién lo da</span>
+<section class="sec"><aside class="guide"><b>Quién lo da</b>Autoridad en 2 oraciones + 3 números.<i>Ej: "+X clientes · $X facturados"</i></aside>
   <h2>Rodrigo Lohr · Flow Consulting</h2>
   <p class="lead"><span class="ph">Bio en 2 oraciones</span></p>
   <div class="grid3">
@@ -243,7 +253,7 @@
     <div class="card" style="text-align:center"><b><span class="ph">Dato 3</span></b><p>Qué significa.</p></div>
   </div></section>
 
-<section class="sec"><span class="tag-step">7 · Prueba</span>
+<section class="sec"><aside class="guide"><b>Prueba</b>Testimonios con resultado concreto.<i>Ej: Nombre · resultado en una oración</i></aside>
   <h2><span class="ph">Headline de testimonios</span></h2>
   <div class="grid3">
     <div class="card"><b><span class="ph">Testimonio 1</span></b><p>Nombre · resultado en una oración.</p></div>
@@ -251,7 +261,7 @@
     <div class="card"><b><span class="ph">Testimonio 3</span></b><p>Nombre · resultado en una oración.</p></div>
   </div></section>
 
-<section class="sec"><span class="tag-step">8 · Preguntas</span>
+<section class="sec"><aside class="guide"><b>Preguntas</b>Quitar objeciones antes del cierre.<i>Ej: "¿Se graba?" "¿Es para mí si…?"</i></aside>
   <h2>Preguntas frecuentes</h2>
   <div class="faq">
     <div><b><span class="ph">Pregunta 1</span></b><p style="color:var(--soft);margin:6px 0 0">Respuesta en una oración.</p></div>
@@ -259,13 +269,15 @@
     <div><b><span class="ph">Pregunta 3</span></b><p style="color:var(--soft);margin:6px 0 0">Respuesta en una oración.</p></div>
   </div></section>
 
-<section class="sec" id="registro"><span class="tag-step">9 · Cierre</span>
+<section class="sec" id="registro"><aside class="guide"><b>Cierre</b>Última llamada + botón.<i>Ej: "Nos vemos el martes 15"</i></aside>
   <h2><span class="ph">Headline de cierre</span></h2>
   <a class="cta" href="#registro">Apartar mi lugar →</a><div class="micro">Martes 15 dic · 2 horas · Gratis</div></section>
 </div></div>
 
 <script>
   const q=new URLSearchParams(location.search);
+  if(q.get('g')==='0')document.body.classList.add('noguides');
+  document.addEventListener('DOMContentLoaded',()=>{});
   const inFrame=q.get('frame')==='1';
   const vBtns=[...document.querySelectorAll('[data-v]')], dBtns=[...document.querySelectorAll('[data-d]')];
   const fBtns=[...document.querySelectorAll('[data-f]')];let font=q.get('f')||'Montserrat';
@@ -292,6 +304,7 @@
   if(inFrame){document.querySelector('.switch').remove();document.getElementById('stage').remove();
     document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));}
   else render();
+  const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
 </script>
 </body>
 </html>
