@@ -7,7 +7,7 @@
 <title>Workshop 2027 · Flow Consulting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --cyan:#5FE8D7; --cyan-mid:#14B8A6; --cyan-soft:rgba(95,232,215,.10); --border-cyan:rgba(95,232,215,.30);
@@ -32,7 +32,8 @@
   .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
   @keyframes pulse{50%{opacity:.35}}
   h1{font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:22px 0 0}
-  .serif{color:var(--cyan)}
+  .serif{color:var(--cyan);display:block}
+  body,button{font-family:var(--font,Inter),system-ui,sans-serif!important}
   .sub{color:var(--soft);font-size:clamp(17px,2vw,20px);max-width:640px;margin:24px 0 0}
   .meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
   .chip{font-size:14px;color:var(--soft);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:9px 14px;border-radius:10px}
@@ -45,13 +46,13 @@
 
   /* A — centrado, headline gigante */
   #A .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
-  #A h1{font-size:clamp(44px,8vw,96px)}
+  #A h1{font-size:clamp(30px,6vw,68px)}
   #A .sub{text-align:center}
   #A .meta{justify-content:center}
 
   /* B — split con la "página" del plan */
   #B .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  #B h1{font-size:clamp(40px,5.6vw,68px)}
+  #B h1{font-size:clamp(28px,4.4vw,52px)}
   .page{background:linear-gradient(180deg,var(--dark-3),var(--dark-2));border:1px solid var(--line);border-radius:18px;
     padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
   .page .ph{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
@@ -63,7 +64,7 @@
 
   /* C — editorial con reloj de 2 horas */
   #C .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-  #C h1{font-size:clamp(46px,7vw,88px)}
+  #C h1{font-size:clamp(30px,5.4vw,64px)}
   .big2h{font-weight:300;font-size:clamp(120px,18vw,220px);line-height:.85;letter-spacing:-.06em;
     background:linear-gradient(180deg,#fff,rgba(95,232,215,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
   .clock{border-left:1px solid var(--line);padding-left:32px}
@@ -90,6 +91,8 @@
   <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
   <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
+  <span style="width:1px;background:var(--line);margin:4px 4px"></span>
+  <button data-f="Inter">Inter</button><button data-f="Manrope">Manrope</button><button data-f="DM Sans">DM Sans</button>
 </div>
 <div id="stage" style="display:none;position:fixed;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
   <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
@@ -98,7 +101,7 @@
 <!-- ============ A ============ -->
 <section class="variant hero" id="A"><div class="wrap inner">
   <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
-  <h1>Del caos a la claridad<br><span class="serif">antes de Navidad.</span></h1>
+  <h1>Del caos a la claridad <span class="serif">antes de Navidad.</span></h1>
   <p class="sub">Diseña tu 2027 en una mañana. Tu estrategia completa en una sola página, para construir una vida y un negocio del que no estás tratando de escapar.</p>
   <div class="meta">
     <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
@@ -155,6 +158,9 @@
   const q=new URLSearchParams(location.search);
   const inFrame=q.get('frame')==='1';
   const vBtns=[...document.querySelectorAll('[data-v]')], dBtns=[...document.querySelectorAll('[data-d]')];
+  const fBtns=[...document.querySelectorAll('[data-f]')];let font=q.get('f')||'Inter';
+  function setFont(){document.documentElement.style.setProperty('--font',"'"+font+"'");fBtns.forEach(b=>b.classList.toggle('on',b.dataset.f===font));}
+  fBtns.forEach(b=>b.onclick=()=>{font=b.dataset.f;setFont();render()});setFont();
   const sizes={ipad:[820,1180],phone:[390,844]};
   let cur=(q.get('v')||'A').toUpperCase(), dev=q.get('d')||'desktop';
   function render(){
@@ -166,10 +172,10 @@
     else{
       const [w,h]=sizes[dev];
       fr.style.width=(w+20)+'px'; fr.style.height=(h+20)+'px';
-      fr.src=location.pathname+'?frame=1&v='+cur;
+      fr.src=location.pathname+'?frame=1&v='+cur+'&f='+encodeURIComponent(font);
       stage.style.display='block';document.body.style.overflow='hidden';
     }
-    if(!inFrame) history.replaceState(null,'','?v='+cur+'&d='+dev);
+    if(!inFrame) history.replaceState(null,'','?v='+cur+'&d='+dev+'&f='+encodeURIComponent(font));
   }
   vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
   dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
