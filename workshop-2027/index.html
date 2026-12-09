@@ -103,12 +103,16 @@
   .giro .bar{width:48px;height:3px;background:var(--cyan);border-radius:2px;margin:0 auto 26px}
 
   .sec{position:relative}
-  .guide{position:absolute;left:-210px;top:76px;width:180px;text-align:left;font-size:12px;line-height:1.5;color:#8A949E;
+  .guide{position:absolute;left:max(16px,calc(50% - 700px));top:76px;width:170px;z-index:2;text-align:left;font-size:12px;line-height:1.5;color:#8A949E;
     border-left:2px solid var(--cyan);padding:2px 0 2px 10px;font-family:Inter,sans-serif}
   .guide b{display:block;color:#5B6670;font-weight:600;margin-bottom:2px}
   .guide i{display:block;font-style:normal;color:#A3ACB4;margin-top:4px}
-  body.noguides .guide{display:none}
-  @media(max-width:1460px){.guide{position:static;width:auto;max-width:520px;margin:0 auto 18px;border-left:0;border-top:2px solid var(--cyan);padding:8px 0 0;text-align:center}}
+  body.noguides .guide,body.inframe .guide{display:none}
+  .guide{background:#fff;border:1px solid #E3E7EA;border-left:3px solid var(--cyan);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .light .sec:nth-of-type(even) .guide{background:#fff}
+  .cmt{position:absolute;width:200px;text-align:left;font:12px/1.5 Inter,sans-serif;color:#8A949E;background:#fff;border:1px solid #E3E7EA;border-left:3px solid var(--cyan);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .cmt b{display:block;color:#5B6670;font-weight:600;margin-bottom:2px} .cmt i{display:block;font-style:normal;color:#A3ACB4;margin-top:4px}
+  body.noguides .cmt{display:none}
 
   .intro{max-width:620px;margin:0 auto 28px;color:#3A4854;font-size:18px}
   .intro p{margin:0 0 6px}
@@ -151,7 +155,7 @@
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
   <button id="gbtn" class="on">Guías</button>
 </div>
-<div id="stage" style="display:none;position:fixed;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
+<div id="stage" style="display:none;position:fixed;box-sizing:border-box;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
   <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
 </div>
 
@@ -301,12 +305,20 @@
       fr.style.width=(w+20)+'px'; fr.style.height=(h+20)+'px';
       fr.src=location.pathname+'?frame=1&v='+cur+'&f='+encodeURIComponent(font);
       stage.style.display='block';document.body.style.overflow='hidden';
+      fr.onload=()=>{const d=fr.contentDocument;const place=()=>{stage.querySelectorAll('.cmt').forEach(c=>c.remove());
+        const fb=fr.getBoundingClientRect(),sb=stage.getBoundingClientRect();
+        d.querySelectorAll('.sec').forEach(sec=>{const g=sec.querySelector('.guide');if(!g)return;
+          const y=fb.top-sb.top+stage.scrollTop+10+sec.getBoundingClientRect().top+20;
+          if(y<fb.top-sb.top+stage.scrollTop||y>fb.bottom-sb.top+stage.scrollTop-40)return;
+          const c=document.createElement('div');c.className='cmt';c.innerHTML=g.innerHTML;
+          c.style.top=y+'px';c.style.left=(fb.right-sb.left+24)+'px';stage.appendChild(c);});};
+        place();d.addEventListener('scroll',place);window.addEventListener('resize',place);};
     }
     if(!inFrame) history.replaceState(null,'','?v='+cur+'&d='+dev+'&f='+encodeURIComponent(font));
   }
   vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
   dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
-  if(inFrame){document.querySelector('.switch').remove();document.getElementById('stage').remove();
+  if(inFrame){document.body.classList.add('inframe');document.querySelector('.switch').remove();document.getElementById('stage').remove();
     document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));}
   else render();
   const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
