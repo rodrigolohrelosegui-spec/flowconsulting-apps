@@ -45,10 +45,10 @@
   .micro{font-size:13px;color:var(--muted);margin-top:12px}
 
   /* A — centrado, headline gigante */
-  #A .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
-  #A h1{font-size:clamp(30px,6vw,68px)}
-  #A .sub{text-align:center}
-  #A .meta{justify-content:center}
+  .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .inner h1{font-size:clamp(30px,5.4vw,64px)}
+  .inner .sub{text-align:center}
+  .inner .meta{justify-content:center}
 
   /* B — split con la "página" del plan */
   #B .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
@@ -98,7 +98,7 @@
   <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
 </div>
 
-<!-- ============ A ============ -->
+<!-- Mismo flow en A/B/C: solo cambia el copy -->
 <section class="variant hero" id="A"><div class="wrap inner">
   <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
   <h1>Del caos a la claridad <span class="serif">antes de Navidad.</span></h1>
@@ -106,52 +106,33 @@
   <div class="meta">
     <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
     <span class="chip"><b>2 horas</b> en vivo por Zoom</span>
-    <span class="chip">Te llevas <b>tu plan en 1 página</b></span>
   </div>
   <a class="cta" href="#registro">Quiero mi lugar →</a>
-  <div class="micro">Cupo limitado · Trae una libreta</div>
+  <div class="micro">Gratis · Cupo limitado</div>
 </div></section>
 
-<!-- ============ B ============ -->
-<section class="variant hero" id="B"><div class="wrap grid">
-  <div>
-    <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
-    <h1>Tu estrategia completa de 2027 <span class="serif">en una sola página.</span></h1>
-    <p class="sub">Tu plan de 2027, claridad de hacia dónde van los negocios digitales y cómo implementar IA de la forma correcta. Para construir una vida y un negocio del que no estás tratando de escapar.</p>
-    <div class="meta">
-      <span class="chip"><b>Martes 15 dic</b></span>
-      <span class="chip"><b>2 horas</b> · Zoom</span>
-    </div>
-    <a class="cta" href="#registro">Diseñar mi 2027 →</a>
-    <div class="micro">Gratis · Cupo limitado</div>
+<section class="variant hero" id="B"><div class="wrap inner">
+  <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+  <h1>Tu estrategia completa de 2027 <span class="serif">en una sola página.</span></h1>
+  <p class="sub">Tu plan de 2027, claridad de hacia dónde van los negocios digitales y cómo implementar IA de la forma correcta. Para construir una vida y un negocio del que no estás tratando de escapar.</p>
+  <div class="meta">
+    <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
+    <span class="chip"><b>2 horas</b> en vivo por Zoom</span>
   </div>
-  <div class="page">
-    <div class="ph"><span>Mi 2027 en Flow</span><span>1 / 1</span></div>
-    <h3>Las 4R</h3>
-    <div class="rows">
-      <div class="row"><span class="n">1</span><div><b>Reflexión</b><span>Lo que lograste y lo que aprendiste de lo difícil</span></div></div>
-      <div class="row"><span class="n">2</span><div><b>Recarga</b><span>Qué sueltas, qué empiezas, qué sostienes</span></div></div>
-      <div class="row"><span class="n">3</span><div><b>Re-enfoque</b><span>Dinero · Libertad · Impacto · Estado</span></div></div>
-      <div class="row"><span class="n">4</span><div><b>Ritmo</b><span>Cómo lo sostienes sin quemarte</span></div></div>
-    </div>
-  </div>
+  <a class="cta" href="#registro">Diseñar mi 2027 →</a>
+  <div class="micro">Gratis · Cupo limitado</div>
 </div></section>
 
-<!-- ============ C ============ -->
-<section class="variant hero" id="C"><div class="wrap grid">
-  <div>
-    <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
-    <h1>Dame dos horas <span class="serif">y diseñamos tu 2027.</span></h1>
-    <p class="sub"><span class="nw">Un workshop para emprendedores digitales</span> <span class="nw">que quieren diseñar una vida</span> <span class="nw">y escalar un negocio</span> <span class="nw">del que no están tratando de escapar.</span></p>
-    <a class="cta" href="#registro">Apartar mis 2 horas →</a>
-    <div class="micro">Martes 15 dic · En vivo por Zoom · Gratis</div>
+<section class="variant hero" id="C"><div class="wrap inner">
+  <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+  <h1>Dame dos horas <span class="serif">y diseñamos tu 2027.</span></h1>
+  <p class="sub"><span class="nw">Un workshop para emprendedores digitales</span> <span class="nw">que quieren diseñar una vida</span> <span class="nw">y escalar un negocio</span> <span class="nw">del que no están tratando de escapar.</span></p>
+  <div class="meta">
+    <span class="chip"><b>Martes 15 dic</b> · hora por definir</span>
+    <span class="chip"><b>2 horas</b> en vivo por Zoom</span>
   </div>
-  <div class="clock">
-    <div class="big2h">2h</div>
-    <p>Para salir con tu estrategia completa de 2027 en una sola página.</p>
-    <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
-    <p style="font-size:13px;color:var(--muted)">Reflexión · Recarga · Re-enfoque · Ritmo</p>
-  </div>
+  <a class="cta" href="#registro">Apartar mis 2 horas →</a>
+  <div class="micro">Gratis · Cupo limitado</div>
 </div></section>
 
 <script>
