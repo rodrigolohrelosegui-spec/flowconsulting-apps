@@ -458,6 +458,11 @@
   body.vD:not(.vE) .eWrap .eOpt:nth-child(2){display:block;margin-bottom:40px}
   body.vD:not(.vE) .eWrap .phMq-l{display:none}
   body.vD .tvH{display:none}
+
+  /* D/E: aparecer al hacer scroll en toda la página */
+  body.vD .rv{opacity:.12;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  body.vD .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){body.vD .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -687,6 +692,12 @@ document.querySelectorAll('.slides').forEach((sl,n)=>{const im=[...sl.children];
 <script>
 (function(){const ps=document.querySelectorAll('.story p');if(!('IntersectionObserver' in window)){ps.forEach(p=>p.classList.add('in'));return;}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -35% 0px'});ps.forEach(p=>io.observe(p));})();
+</script>
+<script>
+(function(){const sel='.sec h2,.sec .cyc,.punch,.cta-row,.fit,.ph3,.tv,.qa,.bio-tx p,.logos,.e2-tx h2,#registro h2,#registro .cta,.disc';
+const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.story'));els.forEach(e=>e.classList.add('rv'));
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -22% 0px'});els.forEach(e=>io.observe(e));})();
 </script>
 </body>
 </html>
