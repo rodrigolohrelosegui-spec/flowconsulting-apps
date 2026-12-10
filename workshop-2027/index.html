@@ -529,7 +529,7 @@
   vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
   dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
   if(inFrame){document.body.classList.add('inframe');document.querySelector('.switch').remove();document.getElementById('stage').remove();
-    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));}
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));document.body.classList.toggle('vD',cur==='D');}
   else render();
   const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
 </script>
