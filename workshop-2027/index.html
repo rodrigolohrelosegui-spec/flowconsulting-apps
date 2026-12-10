@@ -378,14 +378,14 @@
   .dStrip-t{display:flex;gap:8px;width:max-content;animation:mq 70s linear infinite}
   .dStrip img{height:440px;width:auto;display:block;border-radius:4px}
   @media(max-width:700px){.dStrip img{height:300px}}
-  body.vD #registro{position:relative;background:url(media/w-jardin.jpg) center 40%/cover;color:#fff;padding:140px 0 120px}
-  body.vD #registro:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,20,.55),rgba(8,17,20,.8))}
-  body.vD #registro>*{position:relative}
-  body.vD #registro h2{color:#fff}
-  body.vD #registro .micro{color:rgba(255,255,255,.7)}
-  body.vD #registro .cta{background:#fff!important;color:#0B1418!important}
 
-  body.vD .dStrip,body.vD #registro{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;border-radius:0;box-sizing:border-box}
+  body.vD .dStrip{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;border-radius:0;box-sizing:border-box}
+
+  .slides{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#111}
+  .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;transform:scale(1.04)}
+  .slides img.on{opacity:1;animation:kb 2.6s ease-out both}
+  @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+  @media(max-width:860px){.slides{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -469,7 +469,6 @@
 
   <div class="cta-row"><a class="cta" href="#registro">Apartar mi lugar →</a><div class="micro">Martes 15 dic · 11 am CDMX · Gratis</div></div>
 </section>
-<div class="dStrip"><div class="dStrip-t"><img src="media/w-gorra.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-manos.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-audifonos.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-perro.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-librero.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-gorra.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-manos.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-audifonos.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-perro.jpg" alt="Rodrigo trabajando" loading="lazy"><img src="media/w-librero.jpg" alt="Rodrigo trabajando" loading="lazy"></div></div>
 
 
 <section class="sec">
@@ -520,7 +519,7 @@
 
 <section class="sec">
   <h2>Quién soy</h2>
-  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring orbit"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><video autoplay muted loop playsinline preload="metadata" poster="media/stage3.jpg" src="media/stage3.mp4?v=2"></video></div></div></div><div class="bio-tx">
+  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring orbit"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><div class="slides"><img src="media/w-manos.jpg" alt="" class=on><img src="media/w-gorra.jpg" alt=""><img src="media/w-audifonos.jpg" alt=""><img src="media/w-perro.jpg" alt=""><img src="media/w-librero.jpg" alt=""><img src="media/w-jardin.jpg" alt=""></div></div></div></div><div class="bio-tx">
     <p>Soy Rodrigo Lohr, fundador de Flow Consulting.<br>Desde 2014 acompaño a founders, emprendedores<br>y dueños de negocio a construir empresas más simples.</p>
     <p>Durante años yo también confundí crecer con hacer más.<br>Funcionó, hasta que me costó la energía, la claridad<br>y buena parte de mi vida.</p>
     <p>Lo que aprendí saliendo de ahí es lo que hoy enseño:<br>un negocio más simple puede crecer más,<br>con más paz y más libertad.</p>
@@ -598,6 +597,10 @@ function f(now){const w=ps[0].parentElement.clientWidth,R=Math.min(150,w*0.34);
 ps.forEach((p,i)=>{const a=((red?0:(now-t0)/T)*2*Math.PI)+i*2*Math.PI/3;const x=Math.sin(a)*R,d=(Math.cos(a)+1)/2;
 p.style.transform=`translateX(${x}px) scale(${0.74+0.26*d})`;p.style.zIndex=Math.round(d*10);p.style.filter=`brightness(${0.6+0.4*d})`;});
 if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);})();
+</script>
+<script>
+(function(){const im=[...document.querySelectorAll('.slides img')];if(im.length<2)return;let i=0;
+setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},2000);})();
 </script>
 </body>
 </html>
