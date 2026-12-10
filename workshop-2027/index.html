@@ -147,7 +147,7 @@
   .mini .lbl{font-size:8px;letter-spacing:.16em;fill:rgba(95,232,215,.8)}.mini .big{font-family:Montserrat;font-size:11px;font-weight:500}.mini .sm{font-family:Montserrat;font-size:9px;font-weight:500}
   .mini .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}.mini .pil{border:1px solid rgba(95,232,215,.3);border-radius:8px;padding:6px 2px;font-family:Montserrat;font-size:10px;text-align:center;background:rgba(95,232,215,.05)}
   .mini .snow{position:relative;width:100%;aspect-ratio:1}.mini .snow svg{position:absolute;left:23%;top:23%;width:54%;height:54%}
-  .mini .pill{position:absolute;transform:translate(-50%,-50%);width:74px;text-align:center;font-size:9px;line-height:1.2;padding:4px 5px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:#0B1E26;color:rgba(255,255,255,.85)}
+  .mini .pill{position:absolute;transform:translate(-50%,-50%);width:64px;text-align:center;font-size:10px;line-height:1.2;padding:4px 5px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:#0B1E26;color:rgba(255,255,255,.85)}
   .onepage{border:1px solid rgba(95,232,215,.3);border-radius:12px;padding:16px;background:rgba(95,232,215,.04)}
   .pg-h{font-size:10px;letter-spacing:.18em;color:rgba(95,232,215,.8);margin-bottom:12px;text-align:center}
   .pg-r{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:9px 0;font-size:12px;color:rgba(255,255,255,.8)}
@@ -389,7 +389,9 @@
   else render();
   const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
 </script>
-<script>(function(){const areas=["Finanzas","Ventas","Funnel y marketing","Oferta","Equipo","Estado mental y emocional","Marca y contenido","Estilo de vida","Día y semana ideal","Tu rol como founder","Resultados de clientes"];
-document.querySelectorAll('.mini #snow').forEach(box=>{const n=areas.length;areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*41)+'%';p.style.top=(50+Math.sin(g)*43)+'%';box.appendChild(p);});});})();</script>
+<script>(function(){const areas=["Oferta","Marca","Marketing","Ventas","Clientes","Dinero","Equipo","Procesos","Rol","Semana","Mente","Vida"];
+document.querySelectorAll('.mini #snow').forEach(box=>{const n=areas.length;const ns='http://www.w3.org/2000/svg',ov=document.createElementNS(ns,'svg');ov.setAttribute('viewBox','0 0 100 100');ov.setAttribute('preserveAspectRatio','none');ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;left:0;top:0;pointer-events:none';box.insertBefore(ov,box.firstChild);
+areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/areas.length,c=Math.cos(g),s=Math.sin(g);const l=document.createElementNS(ns,'line');l.setAttribute('x1',50+c*26.5);l.setAttribute('y1',50+s*26.5);l.setAttribute('x2',50+c*35);l.setAttribute('y2',50+s*36.5);l.setAttribute('stroke','rgba(95,232,215,.5)');l.setAttribute('stroke-width','.35');l.setAttribute('vector-effect','non-scaling-stroke');l.style.strokeWidth='1.2px';ov.appendChild(l);
+const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.setAttribute('cy',50+s*26.5);d.setAttribute('r','.7');d.setAttribute('fill','#5FE8D7');ov.appendChild(d);});areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*41)+'%';p.style.top=(50+Math.sin(g)*43)+'%';box.appendChild(p);});});})();</script>
 </body>
 </html>

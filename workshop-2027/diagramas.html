@@ -23,7 +23,7 @@ svg text{font-family:Inter,sans-serif;fill:#fff}
 .pil{border:1px solid rgba(95,232,215,.3);border-radius:8px;padding:7px 2px;font-family:Montserrat;font-size:10.5px;background:rgba(95,232,215,.05)}
 .snow{position:relative;width:100%;aspect-ratio:1}
 .snow svg{position:absolute;left:23%;top:23%;width:54%;height:54%}
-.pill{position:absolute;transform:translate(-50%,-50%);width:74px;text-align:center;font-size:9.5px;line-height:1.25;padding:5px 6px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:#0B1E26;color:rgba(255,255,255,.85)}
+.pill{position:absolute;transform:translate(-50%,-50%);width:64px;text-align:center;font-size:10.5px;line-height:1.25;padding:5px 6px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:#0B1E26;color:rgba(255,255,255,.85)}
 @media(max-width:900px){.grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;gap:44px}}
 </style></head><body><div class="wrap">
 <h1>Diagramas · Workshop 2027</h1><p class="lead">Las 3 fases del workshop, basadas en tus dibujos.</p>
@@ -48,8 +48,10 @@ svg text{font-family:Inter,sans-serif;fill:#fff}
 </svg></div></div></div>
 </div></div>
 <script>
-const areas=["Finanzas","Ventas","Funnel y marketing","Oferta","Equipo","Estado mental y emocional","Marca y contenido","Estilo de vida","Día y semana ideal","Tu rol como founder","Resultados de clientes"];
-const box=document.getElementById('snow'),n=areas.length;
+const areas=["Oferta","Marca","Marketing","Ventas","Clientes","Dinero","Equipo","Procesos","Rol","Semana","Mente","Vida"];
+const box=document.getElementById('snow'),n=areas.length;const ns='http://www.w3.org/2000/svg',ov=document.createElementNS(ns,'svg');ov.setAttribute('viewBox','0 0 100 100');ov.setAttribute('preserveAspectRatio','none');ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;left:0;top:0;pointer-events:none';box.insertBefore(ov,box.firstChild);
+areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/areas.length,c=Math.cos(g),s=Math.sin(g);const l=document.createElementNS(ns,'line');l.setAttribute('x1',50+c*26.5);l.setAttribute('y1',50+s*26.5);l.setAttribute('x2',50+c*35);l.setAttribute('y2',50+s*36.5);l.setAttribute('stroke','rgba(95,232,215,.5)');l.setAttribute('stroke-width','.35');l.setAttribute('vector-effect','non-scaling-stroke');l.style.strokeWidth='1.2px';ov.appendChild(l);
+const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.setAttribute('cy',50+s*26.5);d.setAttribute('r','.7');d.setAttribute('fill','#5FE8D7');ov.appendChild(d);});
 areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;
 p.style.left=(50+Math.cos(g)*41)+'%';p.style.top=(50+Math.sin(g)*43)+'%';box.appendChild(p);});
 </script></body></html>
