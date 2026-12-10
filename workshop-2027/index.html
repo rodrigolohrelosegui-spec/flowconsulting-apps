@@ -686,7 +686,7 @@
     else{
       const [w,h]=sizes[dev];
       fr.style.width=(w+20)+'px'; fr.style.height=(h+20)+'px';
-      fr.src=location.pathname+'?frame=1&v='+cur+'&f='+encodeURIComponent(font);
+      fr.src=location.pathname+'?frame=1&v='+cur+'&f='+encodeURIComponent(font)+'&t='+Date.now();
       stage.style.display='block';document.body.style.overflow='hidden';
       fr.onload=()=>{const d=fr.contentDocument;const place=()=>{stage.querySelectorAll('.cmt').forEach(c=>c.remove());
         const fb=fr.getBoundingClientRect(),sb=stage.getBoundingClientRect();
