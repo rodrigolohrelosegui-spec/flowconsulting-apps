@@ -349,6 +349,22 @@
   .ph3d video{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block;background:#111}
   @media(max-width:860px){body.vD .phones{height:360px}.ring{width:140px;height:303px}.ph3d{transform:rotateY(calc(var(--i)*120deg)) translateZ(130px);border-radius:23px}.ph3d video{border-radius:18px}}
   @media (prefers-reduced-motion:reduce){.ring{animation:none}}
+
+  /* nombre + nicho en testimonios */
+  .who{padding:10px 6px 10px;display:flex;flex-direction:column;gap:2px}
+  .who b{font-weight:500;font-size:14px;color:#fff}
+  .who span{font-size:12px;color:rgba(255,255,255,.55)}
+  /* barra de logos */
+  .logos{margin:44px auto 0;max-width:1040px;text-align:center}
+  .logos p{font-size:13px;color:#6B7785;margin:0 0 18px}
+  .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .mq-t{display:flex;align-items:center;gap:56px;width:max-content;animation:mq 40s linear infinite}
+  .mq-t img{height:44px;width:auto;filter:brightness(0);opacity:.45}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  /* iPhones: órbita siempre de frente */
+  .ring.orbit{animation:none!important;transform:none!important;width:100%;height:100%;transform-style:flat}
+  .orbit .ph3d{left:50%;top:50%;width:170px;height:368px;margin:-184px 0 0 -85px;transform:none;will-change:transform}
+  @media(max-width:860px){.orbit .ph3d{width:136px;height:294px;margin:-147px 0 0 -68px}}
 </style>
 </head>
 <body>
@@ -481,7 +497,7 @@
 
 <section class="sec"><aside class="guide"><b>Quién lo da</b>Bio en tono de Rodrigo + puente a testimonios.</aside>
   <h2>Quién soy</h2>
-  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><video autoplay muted loop playsinline preload="metadata" poster="media/stage3.jpg" src="media/stage3.mp4?v=2"></video></div></div></div><div class="bio-tx">
+  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring orbit"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><video autoplay muted loop playsinline preload="metadata" poster="media/stage3.jpg" src="media/stage3.mp4?v=2"></video></div></div></div><div class="bio-tx">
     <p>Soy Rodrigo Lohr, fundador de Flow Consulting.<br>Desde 2014 acompaño a founders, emprendedores<br>y dueños de negocio a construir empresas más simples.</p>
     <p>Durante años yo también confundí crecer con hacer más.<br>Funcionó, hasta que me costó la energía, la claridad<br>y buena parte de mi vida.</p>
     <p>Lo que aprendí saliendo de ahí es lo que hoy enseño:<br>un negocio más simple puede crecer más,<br>con más paz y más libertad.</p>
@@ -491,7 +507,7 @@
 
 <section class="sec"><aside class="guide"><b>Prueba</b>Highlights de 1 min + handle de IG.</aside>
   <h2>Mira lo que mis clientes dicen de mí en menos de 1 minuto</h2>
-  <div class="tvs"><div class="tv"><video controls preload="none" playsinline poster="media/th-daniel.webp" src="media/daniel.mp4?v=2"></video><img class="igc" src="media/ig-daniel.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-maryell.webp" src="media/maryell.mp4"></video><img class="igc" src="media/ig-maryell.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-marycarmen.webp" src="media/marycarmen.mp4"></video><img class="igc" src="media/ig-marycarmen.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-omar.webp" src="media/omar.mp4"></video><img class="igc" src="media/ig-omar.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-monica.jpg?v=3" src="media/monica.mp4"></video><img class="igc" src="media/ig-monica.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-julio.webp" src="media/julio.mp4"></video><img class="igc" src="media/ig-julio.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-regina.webp" src="media/regina.mp4"></video><img class="igc" src="media/ig-regina.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-erick.webp" src="media/erick.mp4"></video><img class="igc" src="media/ig-erick.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-ale.webp" src="media/ale.mp4"></video><img class="igc" src="media/ig-ale.webp" alt="Perfil de Instagram"></div></div>
+  <div class="tvs"><div class="tv"><video controls preload="none" playsinline poster="media/th-daniel.webp" src="media/daniel.mp4?v=2"></video><div class="who"><b>Daniel Marcos</b><span>Nicho: Consultoría de Negocios</span></div><img class="igc" src="media/ig-daniel.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-maryell.webp" src="media/maryell.mp4"></video><div class="who"><b>Maryell Cisneros</b><span>Nicho: Espiritualidad y Transición de Carrera</span></div><img class="igc" src="media/ig-maryell.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-marycarmen.webp" src="media/marycarmen.mp4"></video><div class="who"><b>Mary Carmen Mejía</b><span>Nicho: Psicología y Relaciones de Pareja</span></div><img class="igc" src="media/ig-marycarmen.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-omar.webp" src="media/omar.mp4"></video><div class="who"><b>Omar Cabrera</b><span>Nicho: Consultoría de Procesos B2B</span></div><img class="igc" src="media/ig-omar.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-monica.jpg?v=3" src="media/monica.mp4"></video><div class="who"><b>Mónica Borda</b><span>Nicho: Psicología y Escritura</span></div><img class="igc" src="media/ig-monica.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-julio.webp" src="media/julio.mp4"></video><div class="who"><b>Julio Iero</b><span>Nicho: Agencia de Marketing</span></div><img class="igc" src="media/ig-julio.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-regina.webp" src="media/regina.mp4"></video><div class="who"><b>Regina Righi</b><span>Nicho: Consultoría de Imagen</span></div><img class="igc" src="media/ig-regina.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-erick.webp" src="media/erick.mp4"></video><div class="who"><b>Erick Gamio</b><span>Nicho: Liderazgo</span></div><img class="igc" src="media/ig-erick.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-ale.webp" src="media/ale.mp4"></video><div class="who"><b>Alejandra Ramírez</b><span>Nicho: Manifestación y Desarrollo Personal</span></div><img class="igc" src="media/ig-ale.webp" alt="Perfil de Instagram"></div></div><div class="logos"><p>Han trabajado con nosotros personas de:</p><div class="mq"><div class="mq-t"><img src="media/logo-pepsico.webp" alt="pepsico"><img src="media/logo-siemens.webp" alt="siemens"><img src="media/logo-pwc.webp" alt="pwc"><img src="media/logo-dhl.webp" alt="dhl"><img src="media/logo-uniliver.webp" alt="unilever"><img src="media/logo-mitsubishi.webp" alt="mitsubishi"><img src="media/logo-georgetown.webp" alt="georgetown"><img src="media/logo-merz.webp" alt="merz"><img src="media/logo-hotmart.webp" alt="hotmart"><img src="media/logo-pepsico.webp" alt="pepsico"><img src="media/logo-siemens.webp" alt="siemens"><img src="media/logo-pwc.webp" alt="pwc"><img src="media/logo-dhl.webp" alt="dhl"><img src="media/logo-uniliver.webp" alt="unilever"><img src="media/logo-mitsubishi.webp" alt="mitsubishi"><img src="media/logo-georgetown.webp" alt="georgetown"><img src="media/logo-merz.webp" alt="merz"><img src="media/logo-hotmart.webp" alt="hotmart"></div></div></div>
   <div class="cta-row"><a class="cta" href="#registro">Apartar mi lugar →</a><div class="micro">Martes 15 dic · 11 am CDMX · Gratis</div></div>
 </section>
 
@@ -552,5 +568,13 @@ document.querySelectorAll('.mini #snow').forEach(box=>{const n=areas.length;cons
 areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/areas.length,c=Math.cos(g),s=Math.sin(g);const l=document.createElementNS(ns,'line');l.setAttribute('x1',50+c*26.5);l.setAttribute('y1',50+s*26.5);l.setAttribute('x2',50+c*44);l.setAttribute('y2',50+s*(Math.abs(s)>.95?50:45));l.setAttribute('stroke','rgba(95,232,215,.5)');l.setAttribute('stroke-width','.35');l.setAttribute('vector-effect','non-scaling-stroke');l.style.strokeWidth='1.2px';ov.appendChild(l);
 const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.setAttribute('cy',50+s*26.5);d.setAttribute('r','.7');d.setAttribute('fill','#5FE8D7');ov.appendChild(d);});areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*44)+'%';p.style.top=(50+Math.sin(g)*(Math.abs(Math.sin(g))>.95?50:45))+'%';box.appendChild(p);});});})();</script>
 
+<script>
+(function(){const ps=[...document.querySelectorAll('.orbit .ph3d')];if(!ps.length)return;
+const T=36000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
+function f(now){const w=ps[0].parentElement.clientWidth,R=Math.min(150,w*0.34);
+ps.forEach((p,i)=>{const a=((red?0:(now-t0)/T)*2*Math.PI)+i*2*Math.PI/3;const x=Math.sin(a)*R,d=(Math.cos(a)+1)/2;
+p.style.transform=`translateX(${x}px) scale(${0.74+0.26*d})`;p.style.zIndex=Math.round(d*10);p.style.filter=`brightness(${0.6+0.4*d})`;});
+if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);})();
+</script>
 </body>
 </html>
