@@ -255,12 +255,38 @@
     box-shadow:inset 0 1.5px 0 rgba(180,255,248,.75),inset 0 12px 18px -8px rgba(95,232,215,.5),inset 0 -6px 12px rgba(0,0,0,.5),0 8px 0 -2px #02080A,0 16px 30px rgba(0,0,0,.45),0 0 36px rgba(95,232,215,.45)}
   .cta:active{background:linear-gradient(180deg,#0A1A20,#143139);transform:translateY(4px);
     box-shadow:inset 0 3px 10px rgba(0,0,0,.6),0 3px 0 -1px #02080A,0 0 16px rgba(95,232,215,.3)}
+
+  /* ===== Versión D (estilo Qoves) ===== */
+  .heroD{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:#0B1418;padding:0!important}
+  .heroD .dbg{position:absolute;inset:0;background:url(media/rodrigo-escenario.webp) center 30%/cover;filter:saturate(.55) brightness(.55)}
+  .heroD .dbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,18,.85) 0%,rgba(8,14,18,.35) 60%,rgba(8,14,18,.1)),linear-gradient(0deg,rgba(8,14,18,.9),transparent 45%)}
+  .heroD .dIn{position:relative;z-index:1;text-align:left;max-width:1180px;margin:0 auto;padding:0 40px 56px;width:100%}
+  .heroD .dKick{font-size:14px;color:rgba(255,255,255,.75);margin:0 0 22px}
+  .heroD h1{font-family:Inter,sans-serif!important;font-weight:400!important;font-size:clamp(38px,5vw,66px)!important;letter-spacing:-.035em;line-height:1.05;color:#fff;margin:0 0 22px;text-align:left}
+  .heroD h1 .g{color:rgba(255,255,255,.55)}
+  .heroD .dSub{font-size:16px;line-height:1.55;color:rgba(255,255,255,.7);margin:0 0 30px;max-width:520px}
+  .heroD .dBtns{display:flex;gap:10px;flex-wrap:wrap}
+  .heroD .dFeat{display:flex;margin-top:72px;padding-top:0}
+  .heroD .dFeat div{padding:0 26px;border-left:1px solid rgba(255,255,255,.22)}
+  .heroD .dFeat div:first-child{padding-left:0;border-left:0}
+  .heroD .dFeat b{display:block;font-weight:500;font-size:14px;color:#fff}
+  .heroD .dFeat span{font-size:13px;color:rgba(255,255,255,.6)}
+  body.vD .cta,body.vD .cta:hover,body.vD .cta:active{background:#fff!important;color:#0B1418!important;border:0!important;border-radius:999px!important;box-shadow:none!important;text-shadow:none!important;font-family:Inter,sans-serif!important;font-weight:500!important;font-size:15px!important;padding:13px 24px!important;margin-top:0;transform:none!important}
+  body.vD .cta:hover{background:#E6ECEE!important}
+  body.vD .sec .cta{background:#0B1418!important;color:#fff!important}
+  body.vD .sec .cta:hover{background:#26343B!important}
+  .ghost{display:inline-flex;align-items:center;padding:13px 24px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s}
+  .ghost:hover{background:rgba(255,255,255,.26)}
+  body.vD .sec h2{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:-.03em}
+  body.vD .punch{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:-.02em}
+  body.vD .fit:hover,body.vD .ph3:hover,body.vD .tv:hover{box-shadow:none}
+  @media(max-width:700px){.heroD .dIn{padding:0 22px 40px}.heroD .dFeat{margin-top:44px}.heroD .dFeat div{padding:0 14px}}
 </style>
 </head>
 <body>
 
 <div class="switch">
-  <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button>
+  <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
   <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
@@ -271,6 +297,14 @@
 </div>
 
 <!-- Mismo flow en A/B/C: solo cambia el copy -->
+<section class="variant hero heroD" id="D"><div class="dbg"></div><div class="wrap dIn">
+  <p class="dKick">Workshop en vivo · Martes 15 dic · 11 am CDMX</p>
+  <h1>Tu estrategia de 2027<br><span class="g">en una sola página.</span></h1>
+  <p class="dSub">Dos horas en vivo conmigo para rediseñar tu modelo de negocio<br>y arrancar un 2027 más simple, rentable y escalable.</p>
+  <div class="dBtns"><a class="cta" href="#registro">Apartar mi lugar</a><a class="ghost" href="#fases">Cómo funciona</a></div>
+  <div class="dFeat"><div><b>Gratis</b><span>Sin costo, sin trampa</span></div><div><b>En vivo</b><span>2 horas por Zoom</span></div><div><b>Sin repetición</b><span>No se graba</span></div></div>
+</div></section>
+
 <section class="variant hero" id="A"><div class="wrap inner">
   <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
   <p class="kicker">Del caos a la claridad antes de Navidad</p>
@@ -341,7 +375,7 @@
 </section>
 
 <section class="sec"><aside class="guide"><b>Cómo funciona</b>3 fases con tiempos (idea de Jeremy AI). El Ciclo de Flow / 4R es el macro de toda la clase.</aside>
-  <h2>2 horas. 3 fases. Tu 2027 completo.</h2>
+  <h2 id="fases">2 horas. 3 fases. Tu 2027 completo.</h2>
   <p class="cyc">El workshop está diseñado con las 4Rs de tu Founder Flow: <b>Reflexión → Recarga → Re-enfoque → Ritmo</b></p>
   <div class="phases">
     <div class="ph3"><div class="pt">Fase 1 · Primeros 30 minutos</div><h3>Claridad de visión absoluta</h3>
@@ -417,7 +451,7 @@
   const sizes={ipad:[820,1180],phone:[390,844]};
   let cur=(q.get('v')||'A').toUpperCase(), dev=q.get('d')||'desktop';
   function render(){
-    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));document.body.classList.toggle('vD',cur==='D');
     vBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
     dBtns.forEach(b=>b.classList.toggle('on',b.dataset.d===dev));
     const stage=document.getElementById('stage'), fr=document.getElementById('frame');
