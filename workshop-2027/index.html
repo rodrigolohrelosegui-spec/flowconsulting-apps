@@ -176,6 +176,13 @@
   .tv .igc{display:block;width:100%;border-radius:10px}
   @media(max-width:900px){.tvs{grid-template-columns:1fr;max-width:520px}}
   .cta-row{text-align:center;margin-top:44px}
+
+  details.qa{border-bottom:1px solid #DDE3E6;padding:18px 0;text-align:left}
+  details.qa summary{cursor:pointer;list-style:none;font-weight:500;font-size:17px;color:#0B1A22;display:flex;justify-content:space-between;gap:16px}
+  details.qa summary::-webkit-details-marker{display:none}
+  details.qa summary::after{content:"+";color:#14B8A6;font-size:22px;line-height:1}
+  details.qa[open] summary::after{content:"−"}
+  details.qa p{margin:10px 0 0;color:#55626C;line-height:1.6}
   .diag{position:relative;max-width:980px;margin:0 auto;background:#07131A;border-radius:20px;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:hidden;color:#fff;text-align:center}
   .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(95,232,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,232,215,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}
   .rail{position:absolute;left:12%;right:12%;top:72px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan),0 0 32px rgba(95,232,215,.5)}
@@ -364,7 +371,7 @@
 
 <section class="sec"><aside class="guide"><b>Preguntas</b>Quitar objeciones antes del cierre.</aside>
   <h2>Preguntas frecuentes</h2>
-  <div class="faq"><div><b>¿Por qué es gratis?</b><p style="color:var(--soft);margin:6px 0 0">Hace años no hago un evento en vivo. Estaba planeando un workshop para mis clientes y pensamos que era buena idea abrirlo al público, porque sé que te va a servir y probablemente en un futuro te conviertas en cliente.</p></div><div><b>¿Es un webinar de venta?</b><p style="color:var(--soft);margin:6px 0 0">No. No es un lanzamiento ni un webinar donde te cuento la historia de mi vida, te doy “valor” 10 minutos y luego te vendo una hora. Es una sesión de trabajo real.</p></div><div><b>¿Qué necesito?</b><p style="color:var(--soft);margin:6px 0 0">Dos horas reservadas para reflexionar, visualizar y compartir en grupos chicos.</p></div><div><b>¿Se graba?</b><p style="color:var(--soft);margin:6px 0 0">No. Es en vivo y sin repetición.</p></div><div><b>¿Cuándo es?</b><p style="color:var(--soft);margin:6px 0 0">Martes 15 de diciembre a las 11 am, hora de Ciudad de México. Dura 2 horas, por Zoom.</p></div></div>
+  <div class="faq"><details class="qa"><summary>¿Por qué es gratis?</summary><p>Hace años no hago un evento en vivo. Estaba planeando un workshop para mis clientes y pensamos que era buena idea abrirlo al público, porque sé que te va a servir y probablemente en un futuro te conviertas en cliente.</p></details><details class="qa"><summary>¿Es un webinar de venta?</summary><p>No. No es un lanzamiento ni un webinar donde te cuento la historia de mi vida, te doy “valor” 10 minutos y luego te vendo una hora. Es una sesión de trabajo real.</p></details><details class="qa"><summary>¿Qué necesito?</summary><p>Dos horas reservadas para reflexionar, visualizar y compartir en grupos chicos.</p></details><details class="qa"><summary>¿Se graba?</summary><p>No. Es en vivo y sin repetición.</p></details><details class="qa"><summary>¿Cuándo es?</summary><p>Martes 15 de diciembre a las 11 am, hora de Ciudad de México. Dura 2 horas, por Zoom.</p></details></div>
   <div class="cta-row"><a class="cta" href="#registro">Apartar mi lugar →</a><div class="micro">Martes 15 dic · 11 am CDMX · Gratis</div></div>
 </section>
 
