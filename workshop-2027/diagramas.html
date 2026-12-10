@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Diagramas · Workshop 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--cyan:#5FE8D7;--dark:#07131A}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,sans-serif;background:#F2F4F3;color:#0B1A22}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 20px 80px}
+  h1{font-family:Montserrat;font-weight:500;font-size:26px;margin:0 0 6px;text-align:center}
+  .lead{color:#6B7785;text-align:center;margin:0 0 40px;font-size:14px}
+  h2{font-family:Montserrat;font-weight:500;font-size:22px;text-align:center;margin:56px 0 16px}
+  .panel{position:relative;background:var(--dark);border-radius:20px;padding:56px 28px 44px;color:#fff;overflow:hidden}
+  .panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(95,232,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,232,215,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}
+  .lbl{font-size:11px;letter-spacing:.2em;color:rgba(95,232,215,.75);text-transform:uppercase}
+  .t{font-family:Montserrat;font-size:19px;font-weight:500;margin:4px 0 8px}
+  .p{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.65)}
+  .dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cyan);display:grid;place-items:center;background:var(--dark);box-shadow:0 0 18px rgba(95,232,215,.55)}
+  .dot span{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+  /* 1 · 4R */
+  .flow{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+  .flow .dot{margin:0 auto 18px}
+  .rail{position:absolute;left:12%;right:12%;top:16px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan)}
+
+  /* 2 · Visión a 3 años */
+  .vis{position:relative;z-index:1;display:grid;grid-template-columns:1fr 260px 1fr;grid-template-rows:auto auto;gap:24px 30px;align-items:center}
+  .core{grid-column:2;grid-row:1/3;width:240px;height:240px;margin:auto;border-radius:50%;position:relative;display:grid;place-items:center;text-align:center}
+  .core::before,.core::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(95,232,215,.55);box-shadow:0 0 30px rgba(95,232,215,.35),inset 0 0 30px rgba(95,232,215,.15)}
+  .core::after{inset:34px;border-style:dashed;border-color:rgba(95,232,215,.35);box-shadow:none}
+  .core b{font-family:Montserrat;font-weight:500;font-size:22px;display:block} .core small{color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.15em}
+  .q{border:1px solid rgba(95,232,215,.22);border-radius:14px;padding:18px;background:rgba(95,232,215,.04)}
+  .q.l{text-align:right}
+
+  /* 3 · Plan en una página */
+  .plan{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+  .step{position:relative;padding:0 18px;border-left:1px solid rgba(95,232,215,.18)}
+  .step:first-child{border-left:0}
+  .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(95,232,215,.25),var(--cyan));box-shadow:0 0 14px rgba(95,232,215,.6);margin-bottom:18px}
+  .step:nth-child(1) .bar{width:100%} .step:nth-child(2) .bar{width:75%} .step:nth-child(3) .bar{width:50%} .step:nth-child(4) .bar{width:25%}
+  .zoom{text-align:center;color:rgba(255,255,255,.4);font-size:12px;letter-spacing:.15em;margin-top:28px;position:relative;z-index:1}
+
+  @media(max-width:760px){
+    .flow{grid-template-columns:1fr;gap:30px;text-align:left;padding-left:52px}
+    .flow .dot{position:absolute;left:-52px;top:0;margin:0} .flow>div{position:relative}
+    .rail{left:16px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,transparent,var(--cyan),var(--cyan),transparent)}
+    .vis{grid-template-columns:1fr} .core{grid-column:1;grid-row:auto;width:200px;height:200px} .q.l{text-align:left}
+    .plan{grid-template-columns:1fr;gap:26px} .step{border-left:0;padding:0}
+  }
+</style>
+</head>
+<body><div class="wrap">
+<h1>Diagramas · Workshop 2027</h1>
+<p class="lead">Borrador para revisar. Estilo /ciclo: futurista, izquierda → derecha en compu, vertical en celular.</p>
+
+<h2>1 · Las 4R</h2>
+<div class="panel"><div class="flow"><div class="rail"></div>
+  <div><div class="dot"><span></span></div><div class="lbl">01</div><div class="t">Reflexión</div><p class="p">Lo que lograste y lo que aprendiste de lo difícil.</p></div>
+  <div><div class="dot"><span></span></div><div class="lbl">02</div><div class="t">Recarga</div><p class="p">Qué sueltas, qué empiezas y qué sostienes.</p></div>
+  <div><div class="dot"><span></span></div><div class="lbl">03</div><div class="t">Re-enfoque</div><p class="p">Tu visión a 3 años y tus proyectos de enero.</p></div>
+  <div><div class="dot"><span></span></div><div class="lbl">04</div><div class="t">Ritmo</div><p class="p">Cómo lo sostienes sin quemarte.</p></div>
+</div></div>
+
+<h2>2 · Tu visión a 3 años</h2>
+<div class="panel"><div class="vis">
+  <div class="q l"><div class="lbl">Pilar 1</div><div class="t">Dinero</div><p class="p">Cuánto facturas y cuánto te queda.</p></div>
+  <div class="core"><div><small>VISIÓN</small><b>2029</b><small>3 AÑOS</small></div></div>
+  <div class="q"><div class="lbl">Pilar 2</div><div class="t">Libertad</div><p class="p">Tu tiempo, tu agenda y tu equipo.</p></div>
+  <div class="q l"><div class="lbl">Pilar 3</div><div class="t">Impacto</div><p class="p">A quién ayudas y qué transformas.</p></div>
+  <div class="q"><div class="lbl">Pilar 4</div><div class="t">Estado</div><p class="p">Tu energía y tu sistema nervioso.</p></div>
+</div></div>
+
+<h2>3 · Tu 2027 en una página</h2>
+<div class="panel"><div class="plan">
+  <div class="step"><div class="bar"></div><div class="lbl">12 meses</div><div class="t">Visión</div><p class="p">Cómo se ve un 10 al final de 2027.</p></div>
+  <div class="step"><div class="bar"></div><div class="lbl">6 meses</div><div class="t">Metas</div><p class="p">Lo que tiene que pasar a mitad de año.</p></div>
+  <div class="step"><div class="bar"></div><div class="lbl">90 días</div><div class="t">3 proyectos</div><p class="p">Lo único en lo que te enfocas en Q1.</p></div>
+  <div class="step"><div class="bar"></div><div class="lbl">Enero</div><div class="t">Primeras 3 acciones</div><p class="p">Lo que haces el lunes 4 de enero.</p></div>
+</div><div class="zoom">DE LA VISIÓN AL LUNES →</div></div>
+
+</div></body>
+</html>
