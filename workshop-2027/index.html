@@ -339,6 +339,16 @@
   @media(max-width:700px){.heroD h1{font-size:36px!important}.heroD .dSub br{display:none}.heroD .dFeat div{padding:0 12px}.heroD .dFeat b{font-size:13px}.heroD .dFeat span{font-size:11.5px}.heroD .dKick{font-size:13px}}
 
   @media(max-width:500px){.story p,.bio-tx p{font-size:15px;line-height:1.6}.story{padding:0 4px}}
+
+  /* D: exhibidor giratorio de iPhones */
+  body.vD .phones{height:430px;max-width:440px;perspective:1400px;display:flex!important;align-items:center;justify-content:center}
+  .ring{position:relative;width:170px;height:368px;transform-style:preserve-3d;animation:ring 36s linear infinite}
+  @keyframes ring{to{transform:rotateY(-360deg)}}
+  .ph3d{position:absolute;inset:0;border-radius:28px;background:#05090B;padding:6px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 40px rgba(0,0,0,.3);transform:rotateY(calc(var(--i)*120deg)) translateZ(165px)}
+  .ph3d:before{content:"";position:absolute;top:11px;left:50%;width:48px;height:14px;margin-left:-24px;border-radius:20px;background:#05090B;z-index:2}
+  .ph3d video{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block;background:#111}
+  @media(max-width:860px){body.vD .phones{height:360px}.ring{width:140px;height:303px}.ph3d{transform:rotateY(calc(var(--i)*120deg)) translateZ(130px);border-radius:23px}.ph3d video{border-radius:18px}}
+  @media (prefers-reduced-motion:reduce){.ring{animation:none}}
 </style>
 </head>
 <body>
@@ -471,7 +481,7 @@
 
 <section class="sec"><aside class="guide"><b>Quién lo da</b>Bio en tono de Rodrigo + puente a testimonios.</aside>
   <h2>Quién soy</h2>
-  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ph p-l"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph p-c"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph p-r"><video autoplay muted loop playsinline preload="metadata" poster="media/stage3.jpg" src="media/stage3.mp4?v=2"></video></div></div><div class="bio-tx">
+  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><video autoplay muted loop playsinline preload="metadata" poster="media/stage3.jpg" src="media/stage3.mp4?v=2"></video></div></div></div><div class="bio-tx">
     <p>Soy Rodrigo Lohr, fundador de Flow Consulting.<br>Desde 2014 acompaño a founders, emprendedores<br>y dueños de negocio a construir empresas más simples.</p>
     <p>Durante años yo también confundí crecer con hacer más.<br>Funcionó, hasta que me costó la energía, la claridad<br>y buena parte de mi vida.</p>
     <p>Lo que aprendí saliendo de ahí es lo que hoy enseño:<br>un negocio más simple puede crecer más,<br>con más paz y más libertad.</p>
@@ -541,9 +551,6 @@
 document.querySelectorAll('.mini #snow').forEach(box=>{const n=areas.length;const ns='http://www.w3.org/2000/svg',ov=document.createElementNS(ns,'svg');ov.setAttribute('viewBox','0 0 100 100');ov.setAttribute('preserveAspectRatio','none');ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;left:0;top:0;pointer-events:none';box.insertBefore(ov,box.firstChild);
 areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/areas.length,c=Math.cos(g),s=Math.sin(g);const l=document.createElementNS(ns,'line');l.setAttribute('x1',50+c*26.5);l.setAttribute('y1',50+s*26.5);l.setAttribute('x2',50+c*44);l.setAttribute('y2',50+s*(Math.abs(s)>.95?50:45));l.setAttribute('stroke','rgba(95,232,215,.5)');l.setAttribute('stroke-width','.35');l.setAttribute('vector-effect','non-scaling-stroke');l.style.strokeWidth='1.2px';ov.appendChild(l);
 const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.setAttribute('cy',50+s*26.5);d.setAttribute('r','.7');d.setAttribute('fill','#5FE8D7');ov.appendChild(d);});areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*44)+'%';p.style.top=(50+Math.sin(g)*(Math.abs(Math.sin(g))>.95?50:45))+'%';box.appendChild(p);});});})();</script>
-<script>
-(function(){const w=document.querySelector('.phones');if(!w)return;const order=['p-l','p-c','p-r'];
-setInterval(()=>{if(!document.body.classList.contains('vD'))return;w.querySelectorAll('.ph').forEach(p=>{const k=order.findIndex(c=>p.classList.contains(c));p.classList.remove(order[k]);p.classList.add(order[(k+2)%3]);});},4000);})();
-</script>
+
 </body>
 </html>
