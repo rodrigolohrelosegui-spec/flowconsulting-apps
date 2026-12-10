@@ -519,7 +519,7 @@
 
 <section class="sec">
   <h2>Quién soy</h2>
-  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring orbit"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><div class="slides"><img src="media/w-manos.jpg" alt="" class=on><img src="media/w-gorra.jpg" alt=""><img src="media/w-audifonos.jpg" alt=""><img src="media/w-perro.jpg" alt=""></div></div></div></div><div class="bio-tx">
+  <div class="bio"><img class="bio-ph" src="media/rodrigo-escenario.webp" alt="Rodrigo Lohr en el escenario"><div class="phones"><div class="ring orbit"><div class="ph3d" style="--i:0"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d" style="--i:1"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d" style="--i:2"><div class="slides"><img src="media/w-manos.jpg" alt="" class=on><img src="media/w-audifonos.jpg" alt=""></div></div><div class="ph3d" style="--i:3"><div class="slides"><img src="media/w-gorra.jpg" alt="" class=on><img src="media/w-perro.jpg" alt=""></div></div></div></div><div class="bio-tx">
     <p>Soy Rodrigo Lohr, fundador de Flow Consulting.<br>Desde 2014 acompaño a founders, emprendedores<br>y dueños de negocio a construir empresas más simples.</p>
     <p>Durante años yo también confundí crecer con hacer más.<br>Funcionó, hasta que me costó la energía, la claridad<br>y buena parte de mi vida.</p>
     <p>Lo que aprendí saliendo de ahí es lo que hoy enseño:<br>un negocio más simple puede crecer más,<br>con más paz y más libertad.</p>
@@ -594,13 +594,12 @@ const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.s
 (function(){const ps=[...document.querySelectorAll('.orbit .ph3d')];if(!ps.length)return;
 const T=36000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
 function f(now){const w=ps[0].parentElement.clientWidth,R=Math.min(150,w*0.34);
-ps.forEach((p,i)=>{const a=((red?0:(now-t0)/T)*2*Math.PI)+i*2*Math.PI/3;const x=Math.sin(a)*R,d=(Math.cos(a)+1)/2;
+ps.forEach((p,i)=>{const a=((red?0:(now-t0)/T)*2*Math.PI)+i*2*Math.PI/ps.length;const x=Math.sin(a)*R,d=(Math.cos(a)+1)/2;
 p.style.transform=`translateX(${x}px) scale(${0.74+0.26*d})`;p.style.zIndex=Math.round(d*10);p.style.filter=`brightness(${0.6+0.4*d})`;});
 if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);})();
 </script>
 <script>
-(function(){const im=[...document.querySelectorAll('.slides img')];if(im.length<2)return;let i=0;
-setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},2000);})();
+document.querySelectorAll('.slides').forEach((sl,n)=>{const im=[...sl.querySelectorAll('img')];if(im.length<2)return;let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},2000),n*1000);});
 </script>
 </body>
 </html>
