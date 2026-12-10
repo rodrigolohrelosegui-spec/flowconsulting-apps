@@ -133,6 +133,27 @@
 
   .punch .ln{display:block}
   .punch{max-width:none;margin:40px auto 0;color:#0B1A22;font-family:var(--font,Montserrat),sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.45;text-wrap:balance}
+
+  .cyc{text-align:center;color:var(--soft);font-size:14px;margin:-6px 0 32px}.cyc b{color:#0B1A22;font-weight:500}
+  .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto;text-align:left}
+  .ph3{background:#07131A;color:#fff;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
+  .ph3 .pt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .ph3 h3{font-family:Montserrat;font-weight:500;font-size:19px;margin:8px 0 10px;line-height:1.3}
+  .ph3 p{color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.6;margin:0 0 8px}
+  .ph3 ul{margin:0 0 8px;padding-left:18px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.7}
+  .mini{margin-top:auto;padding-top:16px}
+  .mini svg{display:block;width:100%;height:auto;overflow:visible}.mini svg text{font-family:Inter,sans-serif;fill:#fff}
+  .mini .glow{filter:drop-shadow(0 0 4px rgba(95,232,215,.9)) drop-shadow(0 0 12px rgba(95,232,215,.4))}
+  .mini .lbl{font-size:8px;letter-spacing:.16em;fill:rgba(95,232,215,.8)}.mini .big{font-family:Montserrat;font-size:11px;font-weight:500}.mini .sm{font-family:Montserrat;font-size:9px;font-weight:500}
+  .mini .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}.mini .pil{border:1px solid rgba(95,232,215,.3);border-radius:8px;padding:6px 2px;font-family:Montserrat;font-size:10px;text-align:center;background:rgba(95,232,215,.05)}
+  .mini .snow{position:relative;width:100%;aspect-ratio:1}.mini .snow svg{position:absolute;left:23%;top:23%;width:54%;height:54%}
+  .mini .pill{position:absolute;transform:translate(-50%,-50%);width:74px;text-align:center;font-size:9px;line-height:1.2;padding:4px 5px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:#0B1E26;color:rgba(255,255,255,.85)}
+  .onepage{border:1px solid rgba(95,232,215,.3);border-radius:12px;padding:16px;background:rgba(95,232,215,.04)}
+  .pg-h{font-size:10px;letter-spacing:.18em;color:rgba(95,232,215,.8);margin-bottom:12px;text-align:center}
+  .pg-r{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:9px 0;font-size:12px;color:rgba(255,255,255,.8)}
+  .pg-r i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,rgba(95,232,215,.25),var(--cyan));box-shadow:0 0 10px rgba(95,232,215,.4)}
+  .pg-r.hi span{color:var(--cyan)}
+  @media(max-width:900px){.phases{grid-template-columns:1fr;max-width:460px}}
   .diag{position:relative;max-width:980px;margin:0 auto;background:#07131A;border-radius:20px;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:hidden;color:#fff;text-align:center}
   .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(95,232,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,232,215,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}
   .rail{position:absolute;left:12%;right:12%;top:72px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan),0 0 32px rgba(95,232,215,.5)}
@@ -256,9 +277,37 @@
     <div class="card"><b><span class="ph">Perfil 3</span></b><p>Descripción en una oración.</p></div>
   </div></section>
 
-<section class="sec"><aside class="guide"><b>Cómo funciona</b>Diagrama de las 4R, estilo /ciclo: futurista, de izquierda a derecha (vertical en celular).<i>Headline por definir.</i></aside>
-  <h2><span class="ph">Headline del método</span></h2>
-  <div class="diag"><div class="grid-bg"></div><div class="rail"></div><div class="node"><div class="dotn"><span></span></div><div class="nn">01</div><div class="nt">Reflexión</div><p>Lo que lograste y lo que aprendiste de lo difícil.</p></div><div class="node"><div class="dotn"><span></span></div><div class="nn">02</div><div class="nt">Recarga</div><p>Qué sueltas, qué empiezas y qué sostienes.</p></div><div class="node"><div class="dotn"><span></span></div><div class="nn">03</div><div class="nt">Re-enfoque</div><p>Tu visión a 3 años en Dinero, Libertad, Impacto y Estado.</p></div><div class="node"><div class="dotn"><span></span></div><div class="nn">04</div><div class="nt">Ritmo</div><p>Cómo lo sostienes sin quemarte.</p></div></div>
+<section class="sec"><aside class="guide"><b>Cómo funciona</b>3 fases con tiempos (idea de Jeremy AI). El Ciclo de Flow / 4R es el macro de toda la clase.</aside>
+  <h2>2 horas. 3 fases. Tu 2027 completo.</h2>
+  <p class="cyc">Todo el workshop sigue el Ciclo de Flow: <b>Reflexión · Recarga · Re-enfoque · Ritmo</b></p>
+  <div class="phases">
+    <div class="ph3"><div class="pt">Fase 1 · Primeros 30 minutos</div><h3>Claridad de visión absoluta</h3>
+      <p>Defines tu visión a 3 años, 1 año, 3 meses, 1 mes y hoy:</p>
+      <ul><li>El dinero que quieres ganar.</li><li>La libertad de tiempo y geográfica que buscas.</li><li>El impacto que quieres tener en tus clientes.</li><li>El negocio que te da significado, flow y paz.</li></ul>
+      <div class="mini"><svg viewBox="0 0 320 222"><defs><linearGradient id="G2" x1="0" x2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".35"/><stop offset="1" stop-color="#5FE8D7"/></linearGradient>
+<linearGradient id="F2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".22"/><stop offset="1" stop-color="#5FE8D7" stop-opacity="0"/></linearGradient>
+<marker id="A2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5FE8D7"/></marker></defs><line x1="24" y1="170" x2="300" y2="170" stroke="rgba(255,255,255,.2)"/><path d="M24.0 170.0 L28.6 169.8 L33.2 169.7 L37.8 169.5 L42.4 169.3 L47.0 169.1 L51.6 168.8 L56.2 168.6 L60.8 168.3 L65.4 168.0 L70.0 167.7 L74.6 167.4 L79.2 167.0 L83.8 166.7 L88.4 166.2 L93.0 165.8 L97.6 165.3 L102.2 164.8 L106.8 164.3 L111.4 163.7 L116.0 163.1 L120.6 162.5 L125.2 161.7 L129.8 161.0 L134.4 160.2 L139.0 159.3 L143.6 158.3 L148.2 157.3 L152.8 156.3 L157.4 155.1 L162.0 153.9 L166.6 152.5 L171.2 151.1 L175.8 149.6 L180.4 147.9 L185.0 146.1 L189.6 144.2 L194.2 142.2 L198.8 140.0 L203.4 137.7 L208.0 135.2 L212.6 132.5 L217.2 129.6 L221.8 126.5 L226.4 123.2 L231.0 119.7 L235.6 115.9 L240.2 111.8 L244.8 107.4 L249.4 102.7 L254.0 97.6 L258.6 92.2 L263.2 86.4 L267.8 80.2 L272.4 73.5 L277.0 66.4 L281.6 58.7 L286.2 50.5 L290.8 41.6 L295.4 32.2 L300.0 22.0 L300 170 L24 170 Z" fill="url(#F2)"/><path class="glow" d="M24.0 170.0 L28.6 169.8 L33.2 169.7 L37.8 169.5 L42.4 169.3 L47.0 169.1 L51.6 168.8 L56.2 168.6 L60.8 168.3 L65.4 168.0 L70.0 167.7 L74.6 167.4 L79.2 167.0 L83.8 166.7 L88.4 166.2 L93.0 165.8 L97.6 165.3 L102.2 164.8 L106.8 164.3 L111.4 163.7 L116.0 163.1 L120.6 162.5 L125.2 161.7 L129.8 161.0 L134.4 160.2 L139.0 159.3 L143.6 158.3 L148.2 157.3 L152.8 156.3 L157.4 155.1 L162.0 153.9 L166.6 152.5 L171.2 151.1 L175.8 149.6 L180.4 147.9 L185.0 146.1 L189.6 144.2 L194.2 142.2 L198.8 140.0 L203.4 137.7 L208.0 135.2 L212.6 132.5 L217.2 129.6 L221.8 126.5 L226.4 123.2 L231.0 119.7 L235.6 115.9 L240.2 111.8 L244.8 107.4 L249.4 102.7 L254.0 97.6 L258.6 92.2 L263.2 86.4 L267.8 80.2 L272.4 73.5 L277.0 66.4 L281.6 58.7 L286.2 50.5 L290.8 41.6 L295.4 32.2 L300.0 22.0" fill="none" stroke="url(#G2)" stroke-width="2.5"/><line x1="24.0" y1="170" x2="24.0" y2="170.0" stroke="rgba(95,232,215,.3)" stroke-dasharray="2 4"/><text x="24.0" y="186" text-anchor="middle" class="lbl">HOY</text><text x="24.0" y="200" text-anchor="middle" class="sm">Claridad</text><line x1="65.4" y1="170" x2="65.4" y2="168.0" stroke="rgba(95,232,215,.3)" stroke-dasharray="2 4"/><text x="65.4" y="186" text-anchor="middle" class="lbl">1 MES</text><text x="65.4" y="212" text-anchor="middle" class="sm">Ritmo</text><line x1="112.3" y1="170" x2="112.3" y2="163.6" stroke="rgba(95,232,215,.3)" stroke-dasharray="2 4"/><text x="112.3" y="186" text-anchor="middle" class="lbl">3 MESES</text><text x="112.3" y="200" text-anchor="middle" class="sm">Flow</text><line x1="206.2" y1="170" x2="206.2" y2="136.2" stroke="rgba(95,232,215,.3)" stroke-dasharray="2 4"/><text x="206.2" y="186" text-anchor="middle" class="lbl">1 AÑO</text><text x="206.2" y="212" text-anchor="middle" class="sm">Momentum</text><line x1="300.0" y1="170" x2="300.0" y2="22.0" stroke="rgba(95,232,215,.3)" stroke-dasharray="2 4"/><text x="300.0" y="186" text-anchor="middle" class="lbl">3 AÑOS</text><text x="292" y="14" text-anchor="end" class="big" style="fill:#5FE8D7">Crecimiento exponencial</text><g fill="#07131A" stroke="#5FE8D7" stroke-width="1.5" class="glow"><circle cx="24.0" cy="170.0" r="3.5"/><circle cx="65.4" cy="168.0" r="3.5"/><circle cx="112.3" cy="163.6" r="3.5"/><circle cx="206.2" cy="136.2" r="3.5"/><circle cx="300.0" cy="22.0" r="3.5"/></g></svg><div class="pillars"><div class="pil">Ganancias</div><div class="pil">Libertad</div><div class="pil">Impacto</div><div class="pil">Significado</div></div></div></div>
+    <div class="ph3"><div class="pt">Fase 2 · La siguiente hora</div><h3>Rediseño de negocio: efecto bola de nieve</h3>
+      <p>Auditamos tu negocio área por área y definimos qué tiene que ser diferente para que en 2027 escales de forma más simple y rentable.</p>
+      <div class="mini"><div class="snow" id="snow"><svg viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(95,232,215,.14)"/><circle cx="100" cy="100" r="66" fill="none" stroke="rgba(95,232,215,.22)"/>
+<circle cx="100" cy="100" r="34" fill="rgba(95,232,215,.06)" stroke="rgba(95,232,215,.55)" class="glow"/>
+<text x="100" y="104" text-anchor="middle" style="font-family:Montserrat;font-size:12px;fill:#5FE8D7">Flow</text>
+<text x="100" y="45" text-anchor="middle" style="font-size:6px;letter-spacing:.16em;fill:rgba(255,255,255,.45)">RITMO</text>
+<text x="100" y="160" text-anchor="middle" style="font-size:6px;letter-spacing:.16em;fill:rgba(255,255,255,.45)">MOMENTUM</text>
+<text x="100" y="14" text-anchor="middle" style="font-size:6px;letter-spacing:.16em;fill:rgba(255,255,255,.35)">CLARIDAD</text>
+<text x="100" y="192" text-anchor="middle" style="font-size:6px;letter-spacing:.16em;fill:rgba(255,255,255,.35)">CRECIMIENTO EXPONENCIAL</text>
+</svg></div></div></div>
+    <div class="ph3"><div class="pt">Fase 3 · Últimos 30 minutos</div><h3>Tu plan estratégico 2027 en una sola página</h3>
+      <p>Bajamos todo a una hoja: claridad para tener ritmo, flow y momentum, y que 2027 sea tu año de crecimiento exponencial.</p>
+      <div class="mini"><div class="onepage"><div class="pg-h">PLAN 2027 · UNA PÁGINA</div>
+<div class="pg-r"><span>Claridad</span><i style="width:30%"></i></div>
+<div class="pg-r"><span>Ritmo</span><i style="width:45%"></i></div>
+<div class="pg-r"><span>Flow</span><i style="width:60%"></i></div>
+<div class="pg-r"><span>Momentum</span><i style="width:78%"></i></div>
+<div class="pg-r hi"><span>Crecimiento exponencial</span><i style="width:100%"></i></div></div></div></div>
+  </div>
+  <div class="punch"><span class="ln">Sales del Zoom con tu 2027 en una sola página.</span><span class="ln">No con notas.</span></div>
 </section>
 
 <section class="sec"><aside class="guide"><b>Lo que te llevas</b>Entregables tangibles + botón.<i>Ej: "Tu plan 2027 en una página"</i></aside>
@@ -340,5 +389,7 @@
   else render();
   const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
 </script>
+<script>(function(){const areas=["Finanzas","Ventas","Funnel y marketing","Oferta","Equipo","Estado mental y emocional","Marca y contenido","Estilo de vida","Día y semana ideal","Tu rol como founder","Resultados de clientes"];
+document.querySelectorAll('.mini #snow').forEach(box=>{const n=areas.length;areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*41)+'%';p.style.top=(50+Math.sin(g)*43)+'%';box.appendChild(p);});});})();</script>
 </body>
 </html>
