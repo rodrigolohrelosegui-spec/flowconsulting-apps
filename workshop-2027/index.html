@@ -386,6 +386,17 @@
   .slides img.on{opacity:1;animation:kb 2.6s ease-out both}
   @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
   @media(max-width:860px){.slides{border-radius:18px}}
+
+  /* D: historia estilo Qoves (scroll reveal) */
+  body.vD .story{max-width:720px;width:auto;margin:48px auto 0}
+  body.vD .story p{font-family:Inter,sans-serif;font-size:clamp(20px,2.3vw,27px);font-weight:400;line-height:1.35;letter-spacing:-.015em;color:#0B1A22;margin:0 0 44px;opacity:.16;transition:opacity .7s ease}
+  body.vD .story p b{font-weight:500}
+  body.vD .story p.in{opacity:.42}
+  body.vD .story p.turnp.in,body.vD .story p.yr27.in{opacity:1}
+  body.vD .story p.turnp{margin-top:8px}
+  body.vD .story p.yr27:first-of-type{margin-top:72px}
+  @media(max-width:700px){body.vD .story p{font-size:19px;margin-bottom:32px}body.vD .story p br{display:none}}
+  @media (prefers-reduced-motion:reduce){body.vD .story p{opacity:.45}body.vD .story p.turnp,body.vD .story p.yr27{opacity:1}}
 </style>
 </head>
 <body>
@@ -459,10 +470,10 @@
     <p>En enero hiciste un plan.<br>En febrero ya estabas apagando incendios.<br>A mitad de año, el plan estaba en un cajón.</p>
     <p>Lanzaste cosas nuevas sin haber terminado las anteriores.<br>Todo dependía de ti.<br>El negocio creció, pero te dejó agotado.</p>
     <p>Llegas a diciembre con la sensación<br>de que trabajaste mucho y avanzaste poco.<br>Te prometes que el próximo año será distinto.<br>Y enero llega igual de rápido.</p>
-    <p><b>El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</b></p>
-    <p><b>Pero 2027 puede ser diferente.</b></p>
-    <p>Puedes arrancar enero con claridad, no con caos.<br>Con un 2027 más simple.</p>
-    <p>No necesitas trabajar más.<br>Necesitas entender cómo escalar tu negocio<br>visualizando tu año completo en una sola página.</p>
+    <p class="turnp"><b>El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</b></p>
+    <p class="yr27"><b>Pero 2027 puede ser diferente.</b></p>
+    <p class="yr27">Puedes arrancar enero con claridad, no con caos.<br>Con un 2027 más simple.</p>
+    <p class="yr27">No necesitas trabajar más.<br>Necesitas entender cómo escalar tu negocio<br>visualizando tu año completo en una sola página.</p>
   </div>
   
   <div class="punch"><span class="ln">Este puede ser el año en el que cambies</span> <span class="ln">el caos por claridad, ritmo, flow,</span> <span class="ln">momentum y crecimiento exponencial.</span></div>
@@ -600,6 +611,10 @@ if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);})();
 </script>
 <script>
 document.querySelectorAll('.slides').forEach((sl,n)=>{const im=[...sl.querySelectorAll('img')];if(im.length<2)return;let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');},2000),n*1000);});
+</script>
+<script>
+(function(){const ps=document.querySelectorAll('.story p');if(!('IntersectionObserver' in window)){ps.forEach(p=>p.classList.add('in'));return;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -35% 0px'});ps.forEach(p=>io.observe(p));})();
 </script>
 </body>
 </html>
