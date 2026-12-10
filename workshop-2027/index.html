@@ -428,12 +428,35 @@
   .bioB .phMq-t{gap:24px;animation-duration:50s}
   .optA{display:none}body.vD .optA{display:block}
   .bio-tx p{white-space:nowrap}@media(max-width:500px){.bio-tx p{white-space:normal}}
+
+  /* ===== Versión E: opciones de clientes ===== */
+  .eWrap{display:none}
+  body.vE .eWrap{display:block;padding:40px 0 20px}
+  .eOpt{margin:0 0 110px}
+  .e1 .eRing{height:460px;max-width:900px;margin:0 auto;display:flex!important}
+  .ph3d>img{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block}
+  .e2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1080px;margin:0 auto;padding:0 24px}
+  .e2-ph{height:560px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+  .e2-t{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:e2up 50s linear infinite}
+  @keyframes e2up{to{transform:translateY(-50%)}}
+  .e2-t figure{margin:0;position:relative}
+  .e2-t figure:nth-child(even){transform:translateY(60px)}
+  .e2-t img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+  .e2-t figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .e2-tx h2{font-family:Inter,sans-serif!important;font-weight:400!important;font-size:clamp(30px,3.6vw,46px)!important;letter-spacing:-.03em;line-height:1.1;text-align:left;margin:0}
+  .e2-tx h2 span{color:#8A96A0}
+  .e3{columns:4 220px;column-gap:10px;max-width:1180px;margin:0 auto;padding:0 24px}
+  .e3 .gi{break-inside:avoid;margin:0 0 10px;border-radius:12px;overflow:hidden;background:#111}
+  .e3 .gi img,.e3 .gi video{width:100%;display:block;object-fit:cover}
+  .e3 .g0 img,.e3 .g0 video{aspect-ratio:4/5}.e3 .g1 img,.e3 .g1 video{aspect-ratio:1/1}.e3 .g2 img,.e3 .g2 video{aspect-ratio:3/4}.e3 .g3 img,.e3 .g3 video{aspect-ratio:4/3}.e3 .g4 img,.e3 .g4 video{aspect-ratio:9/14}
+  .e3 .gi img,.e3 .gi video{transition:transform .6s ease}.e3 .gi:hover img,.e3 .gi:hover video{transform:scale(1.04)}
+  @media(max-width:800px){.e2{grid-template-columns:1fr}.e2-ph{height:420px}.e2-tx h2{text-align:center}.e1 .eRing{height:380px}}
 </style>
 </head>
 <body>
 
 <div class="switch">
-  <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button>
+  <button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button><button data-v="E">E</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
   <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
   <span style="width:1px;background:var(--line);margin:4px 4px"></span>
@@ -576,6 +599,10 @@
   </div></div></div>
 </section>
 
+
+<section class="eWrap"><div class="eOpt"><p class="phMq-l">OPCIÓN E1 · Clientes mezclados con los iPhones</p>
+<div class="e1"><div class="phones eRing"><div class="ring orbit" data-r="230"><div class="ph3d"><video autoplay muted loop playsinline preload="metadata" poster="media/stage2.jpg" src="media/stage2.mp4?v=2"></video></div><div class="ph3d"><img src="media/c-daniel.jpg" alt="Rodrigo con Daniel Marcos" loading="lazy"></div><div class="ph3d"><img src="media/c-omar.jpg" alt="Rodrigo con Omar Cabrera" loading="lazy"></div><div class="ph3d"><video autoplay muted loop playsinline preload="metadata" poster="media/stage1.jpg" src="media/stage1.mp4?v=2"></video></div><div class="ph3d"><img src="media/c-bewelly.jpg" alt="Rodrigo con Karen y Ger · Be-Welly" loading="lazy"></div><div class="ph3d"><img src="media/c-julio.jpg" alt="Rodrigo con Julio Iero" loading="lazy"></div></div></div></div></div><div class="eOpt"><p class="phMq-l">OPCIÓN E2 · Media pantalla: fotos con clientes + título</p>
+<div class="e2"><div class="e2-ph"><div class="e2-t"><figure><img src="media/c-daniel.jpg" alt="Rodrigo con Daniel Marcos" loading="lazy"><figcaption>Daniel Marcos</figcaption></figure><figure><img src="media/c-bewelly.jpg" alt="Rodrigo con Karen y Ger · Be-Welly" loading="lazy"><figcaption>Karen y Ger · Be-Welly</figcaption></figure><figure><img src="media/c-omar.jpg" alt="Rodrigo con Omar Cabrera" loading="lazy"><figcaption>Omar Cabrera</figcaption></figure><figure><img src="media/c-julio.jpg" alt="Rodrigo con Julio Iero" loading="lazy"><figcaption>Julio Iero</figcaption></figure><figure><img src="media/c-ale.jpg" alt="Rodrigo con Alejandra Ramírez" loading="lazy"><figcaption>Alejandra Ramírez</figcaption></figure><figure><img src="media/c-regina.jpg" alt="Rodrigo con Regina Righi" loading="lazy"><figcaption>Regina Righi</figcaption></figure><figure><img src="media/c-salim.jpg" alt="Rodrigo con Salim Ismail" loading="lazy"><figcaption>Salim Ismail</figcaption></figure><figure><img src="media/c-daniel.jpg" alt="Rodrigo con Daniel Marcos" loading="lazy"><figcaption>Daniel Marcos</figcaption></figure><figure><img src="media/c-bewelly.jpg" alt="Rodrigo con Karen y Ger · Be-Welly" loading="lazy"><figcaption>Karen y Ger · Be-Welly</figcaption></figure><figure><img src="media/c-omar.jpg" alt="Rodrigo con Omar Cabrera" loading="lazy"><figcaption>Omar Cabrera</figcaption></figure><figure><img src="media/c-julio.jpg" alt="Rodrigo con Julio Iero" loading="lazy"><figcaption>Julio Iero</figcaption></figure><figure><img src="media/c-ale.jpg" alt="Rodrigo con Alejandra Ramírez" loading="lazy"><figcaption>Alejandra Ramírez</figcaption></figure><figure><img src="media/c-regina.jpg" alt="Rodrigo con Regina Righi" loading="lazy"><figcaption>Regina Righi</figcaption></figure><figure><img src="media/c-salim.jpg" alt="Rodrigo con Salim Ismail" loading="lazy"><figcaption>Salim Ismail</figcaption></figure></div></div><div class="e2-tx"><h2>Mira lo que mis clientes<br>dicen de mí<br><span>en menos de 1 minuto</span></h2></div></div></div><div class="eOpt"><p class="phMq-l">OPCIÓN E3 · Galería (fotos, clientes y videos conviviendo)</p><div class="e3"><div class="gi g0"><video autoplay muted loop playsinline preload="metadata" src="media/stage1.mp4?v=2"></video></div><div class="gi g1"><img src="media/c-daniel.jpg" alt="Rodrigo con Daniel Marcos" loading="lazy"></div><div class="gi g2"><img src="media/w-manos.jpg" alt="" loading="lazy"></div><div class="gi g3"><img src="media/c-bewelly.jpg" alt="Rodrigo con Karen y Ger · Be-Welly" loading="lazy"></div><div class="gi g4"><video autoplay muted loop playsinline preload="metadata" src="media/stage2.mp4?v=2"></video></div><div class="gi g0"><img src="media/c-omar.jpg" alt="Rodrigo con Omar Cabrera" loading="lazy"></div><div class="gi g1"><img src="media/w-terraza.jpg" alt="" loading="lazy"></div><div class="gi g2"><img src="media/c-julio.jpg" alt="Rodrigo con Julio Iero" loading="lazy"></div><div class="gi g3"><video autoplay muted loop playsinline preload="metadata" src="media/bcn.mp4"></video></div><div class="gi g4"><img src="media/c-ale.jpg" alt="Rodrigo con Alejandra Ramírez" loading="lazy"></div><div class="gi g0"><img src="media/w-gorra.jpg" alt="" loading="lazy"></div><div class="gi g1"><img src="media/c-regina.jpg" alt="Rodrigo con Regina Righi" loading="lazy"></div><div class="gi g2"><img src="media/c-salim.jpg" alt="Rodrigo con Salim Ismail" loading="lazy"></div><div class="gi g3"><img src="media/w-snow1.jpg" alt="" loading="lazy"></div></div></div></section>
 <section class="sec">
   <h2>Mira lo que mis clientes dicen de mí en menos de 1 minuto</h2>
   <div class="tvs"><div class="tv"><video controls preload="none" playsinline poster="media/th-daniel.webp" src="media/daniel.mp4?v=2"></video><div class="who"><b>Daniel Marcos</b><span>Consultoría de Negocios</span></div><img class="igc" src="media/ig-daniel.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-maryell.webp" src="media/maryell.mp4"></video><div class="who"><b>Maryell Cisneros</b><span>Coach de Transición de Carrera</span></div><img class="igc" src="media/ig-maryell.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-marycarmen.webp" src="media/marycarmen.mp4"></video><div class="who"><b>Mary Carmen Mejía</b><span>Psicología y Relaciones de Pareja</span></div><img class="igc" src="media/ig-marycarmen.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-omar.webp" src="media/omar.mp4"></video><div class="who"><b>Omar Cabrera</b><span>Consultoría de Procesos B2B</span></div><img class="igc" src="media/ig-omar.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-monica.jpg?v=4" src="media/monica.mp4"></video><div class="who"><b>Mónica Borda</b><span>Autora y Coach de Escritura</span></div><img class="igc" src="media/ig-monica.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-julio.webp" src="media/julio.mp4"></video><div class="who"><b>Julio Iero</b><span>Agencia de Marketing</span></div><img class="igc" src="media/ig-julio.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-regina.webp" src="media/regina.mp4"></video><div class="who"><b>Regina Righi</b><span>Consultoría de Imagen</span></div><img class="igc" src="media/ig-regina.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-erick.webp" src="media/erick.mp4"></video><div class="who"><b>Erick Gamio</b><span>Liderazgo</span></div><img class="igc" src="media/ig-erick.webp" alt="Perfil de Instagram"></div><div class="tv"><video controls preload="none" playsinline poster="media/th-ale.webp" src="media/ale.mp4"></video><div class="who"><b>Alejandra Ramírez</b><span>Manifestación y Desarrollo Personal</span></div><img class="igc" src="media/ig-ale.webp" alt="Perfil de Instagram"></div></div><div class="logos"><p>Ellos se han capacitado con nosotros:</p><div class="mq"><div class="mq-t"><img src="media/logo-pepsico.webp" alt="pepsico"><img src="media/logo-siemens.webp" alt="siemens"><img src="media/logo-pwc.webp" alt="pwc"><img src="media/logo-dhl.webp" alt="dhl"><img src="media/logo-uniliver.webp" alt="unilever"><img src="media/logo-mitsubishi.webp" alt="mitsubishi"><img src="media/logo-georgetown.webp" alt="georgetown"><img src="media/logo-merz.webp" alt="merz"><img src="media/logo-hotmart.webp" alt="hotmart"><img src="media/logo-pepsico.webp" alt="pepsico"><img src="media/logo-siemens.webp" alt="siemens"><img src="media/logo-pwc.webp" alt="pwc"><img src="media/logo-dhl.webp" alt="dhl"><img src="media/logo-uniliver.webp" alt="unilever"><img src="media/logo-mitsubishi.webp" alt="mitsubishi"><img src="media/logo-georgetown.webp" alt="georgetown"><img src="media/logo-merz.webp" alt="merz"><img src="media/logo-hotmart.webp" alt="hotmart"></div></div></div>
@@ -606,7 +633,7 @@
   const sizes={ipad:[820,1180],phone:[390,844]};
   let cur=(q.get('v')||'A').toUpperCase(), dev=q.get('d')||'desktop';
   function render(){
-    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));document.body.classList.toggle('vD',cur==='D');
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===(cur==='E'?'D':cur)));document.body.classList.toggle('vD',cur==='D'||cur==='E');document.body.classList.toggle('vE',cur==='E');
     vBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
     dBtns.forEach(b=>b.classList.toggle('on',b.dataset.d===dev));
     const stage=document.getElementById('stage'), fr=document.getElementById('frame');
@@ -630,7 +657,7 @@
   vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
   dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
   if(inFrame){document.body.classList.add('inframe');document.querySelector('.switch').remove();document.getElementById('stage').remove();
-    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));document.body.classList.toggle('vD',cur==='D');}
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===(cur==='E'?'D':cur)));document.body.classList.toggle('vD',cur==='D'||cur==='E');document.body.classList.toggle('vE',cur==='E');}
   else render();
   const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
 </script>
@@ -640,12 +667,12 @@ areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/areas.length,c=Math.cos(g),
 const d=document.createElementNS(ns,'circle');d.setAttribute('cx',50+c*26.5);d.setAttribute('cy',50+s*26.5);d.setAttribute('r','.7');d.setAttribute('fill','#5FE8D7');ov.appendChild(d);});areas.forEach((a,i)=>{const g=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;p.style.left=(50+Math.cos(g)*44)+'%';p.style.top=(50+Math.sin(g)*(Math.abs(Math.sin(g))>.95?50:45))+'%';box.appendChild(p);});});})();</script>
 
 <script>
-(function(){const ps=[...document.querySelectorAll('.orbit .ph3d')];if(!ps.length)return;
+document.querySelectorAll('.orbit').forEach(ring=>{const ps=[...ring.querySelectorAll('.ph3d')];if(!ps.length)return;
 const T=36000,red=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
-function f(now){const w=ps[0].parentElement.clientWidth,R=Math.min(150,w*0.34);
+function f(now){const w=ring.clientWidth||400,R=Math.min(ring.dataset.r?+ring.dataset.r:150,w*0.36);
 ps.forEach((p,i)=>{const a=((red?0:(now-t0)/T)*2*Math.PI)+i*2*Math.PI/ps.length;const x=Math.sin(a)*R,d=(Math.cos(a)+1)/2;
-p.style.transform=`translateX(${x}px) scale(${0.74+0.26*d})`;p.style.zIndex=Math.round(d*10);p.style.filter=`brightness(${0.6+0.4*d})`;});
-if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);})();
+p.style.transform=`translateX(${x}px) scale(${0.7+0.3*d})`;p.style.zIndex=Math.round(d*10);p.style.filter=`brightness(${0.6+0.4*d})`;});
+if(!red)requestAnimationFrame(f);}requestAnimationFrame(f);});
 </script>
 <script>
 document.querySelectorAll('.slides').forEach((sl,n)=>{const im=[...sl.children];if(im.length<2)return;let i=0;const go=()=>{const p=im[i];p.classList.remove('on');p.classList.add('prev');setTimeout(()=>p.classList.remove('prev'),900);i=(i+1)%im.length;im[i].classList.add('on');if(im[i].tagName==='VIDEO'){im[i].currentTime=0;im[i].play();}setTimeout(go,+(im[i].dataset.d||2000));};setTimeout(go,+(im[0].dataset.d||2000)+n*1000);});
