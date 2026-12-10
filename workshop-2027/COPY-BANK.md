@@ -44,6 +44,10 @@ Reglas de estilo: ver /brand-guidelines/ (colometría, headlines en blanco, sin 
   - C: K2 · "Dame dos horas y diseñamos tu 2027." · "Sin teoría y sin pitch. Trabajamos juntos tu modelo de negocio y sales con un plan más simple, rentable y escalable en una sola página."
   - Todos: botón "Apartar mi lugar" · micro "Gratis · En vivo por Zoom · Sin repetición"
 
+## Historia 2026 → Giro 2027 (9 dic)
+- COPY APROBADO (ver index.html, secciones Historia · 2026 y Giro · 2027).
+- DISEÑO NO le encantó (cajas negras 2026/2027): pendiente rediseñar. Se agregó flecha de marcador aqua conectando 2026 → 2027.
+
 ## Descartadas
 - Headlines en mayúsculas ("DISEÑA TU 2027 EN UNA MAÑANA")
 - "2027 en Flow" como título

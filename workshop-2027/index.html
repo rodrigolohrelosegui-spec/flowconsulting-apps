@@ -120,6 +120,10 @@
   .ybox p{margin:0 0 18px} .ybox .close{color:#fff;font-weight:500;margin:0}
   .ybox .yr{font-family:var(--font,Montserrat),sans-serif;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.5);margin-bottom:18px}
   .ybox.hi{border:1.5px solid var(--cyan);box-shadow:0 20px 60px rgba(95,232,215,.15)} .ybox.hi .yr{color:var(--cyan)}
+
+  .marker{display:block;width:90px;height:112px;margin:14px auto -96px;position:relative;z-index:3;overflow:visible}
+  .marker path{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.9;
+    filter:drop-shadow(0 0 1px rgba(20,184,166,.6))}
   /* ===== Secciones (template) ===== */
   .sec{padding:72px 0;border-top:1px solid var(--line);text-align:center}
   .sec h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
@@ -216,10 +220,14 @@
     <p>Llegas a diciembre con la sensación<br>de que trabajaste mucho y avanzaste poco.</p>
     <p>Te prometes que el próximo año será distinto.<br>Y enero llega igual de rápido.</p>
     <p class="close">El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</p>
-  </div></section>
+  </div>
+  <svg class="marker" viewBox="0 0 120 150" aria-hidden="true">
+    <path d="M58 6 C 40 40, 82 62, 60 96 S 52 128, 61 140" />
+    <path d="M44 122 C 52 130, 57 136, 61 141 C 66 133, 72 126, 80 120" />
+  </svg></section>
 
 <section class="sec"><aside class="guide"><b>Giro · 2027</b>Abre la posibilidad: el deseo, dentro de la caja.<i>Ej: "¿Y si 2027 fuera más simple?"</i></aside>
-  <h2>Pero 2027 puede ser diferente.</h2>
+  <h2 style="margin-top:24px">Pero 2027 puede ser diferente.</h2>
   <div class="ybox hi">
     <div class="yr">2027</div>
     <p>¿Y si este enero arrancas con claridad, no con caos?<br>¿Y si 2027 fuera más simple?</p>
