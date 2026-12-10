@@ -53,3 +53,14 @@ Reglas de estilo: ver /brand-guidelines/ (colometría, headlines en blanco, sin 
 - "2027 en Flow" como título
 - ¿Quién quieres ser en 2027? · Que tu 2027 no se parezca a tu 2026 · Entra a 2027 con rumbo, no con inercia · Un 2027 con más negocio y menos desgaste
 - "2026 con otro número" (no se entiende bien en español)
+
+
+## Es para ti si — versión Rodrigo (guardada para emails / confirmación)
+- Tu negocio está escalando, pero a un precio muy alto. No estás dispuesto a frenar el crecimiento, pero sabes que necesitas un sistema más sostenible.
+- Estás dispuesto a hacer todo para escalar tu negocio. Pero no sabes cuándo parar: te llevas al límite y luego te sientes culpable por no estar al máximo.
+- Entre más crece tu negocio, más presión sientes. Cada logro sube la barra y se siente que nunca es suficiente.
+- Quieres crecer más y no le tienes miedo al trabajo duro. Lo que no soportas es trabajar sin enfoque y para nada.
+- Necesitas más tiempo. Te cuesta saber qué delegar, a qué decirle que no y dónde poner tu energía.
+- Estás listo para cambiar la intensidad, el caos y el sacrificio por ritmo constante, flow sostenible y crecimiento predecible.
+
+En la landing quedó la versión de Jeremy AI (Es para ti / No es para ti).
