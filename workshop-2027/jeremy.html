@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Workshop 2027 · Versión Jeremy AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cyan:#5FE8D7; --cyan-mid:#14B8A6; --cyan-soft:rgba(95,232,215,.10); --border-cyan:rgba(95,232,215,.30);
+    --dark:#07131A; --dark-2:#0B1A22; --dark-3:#0F2530;
+    --on-dark:#fff; --soft:rgba(255,255,255,.80); --muted:rgba(255,255,255,.55); --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box} html,body{margin:0;overflow-x:hidden}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--on-dark);background:var(--dark);
+    background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(95,232,215,.14),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%,rgba(20,184,166,.08),transparent 70%);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.6}
+  .switch{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px;background:rgba(7,19,26,.85);
+    border:1px solid var(--line);border-radius:999px;padding:5px;backdrop-filter:blur(8px)}
+  .switch button{font:600 13px Inter;color:var(--muted);background:none;border:0;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .switch button.on{background:var(--cyan);color:var(--dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .hero{padding:120px 0 100px}
+  .variant{display:none} .variant.on{display:block}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--cyan);border:1px solid var(--border-cyan);background:var(--cyan-soft);
+    padding:8px 14px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-weight:500;letter-spacing:-.02em;line-height:1.02;margin:22px 0 0}
+  .hl{color:var(--cyan)} .kicker{color:var(--muted);font-size:clamp(16px,2vw,20px);margin:22px 0 -8px}
+  body{font-family:Inter,system-ui,sans-serif} h1,h2,h3,.cta{font-family:var(--font,Montserrat),system-ui,sans-serif}
+  .sub{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:640px;margin:24px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+  .chip{font-size:14px;color:var(--soft);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:9px 14px;border-radius:10px}
+  .chip b{color:#fff}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;background:var(--cyan);color:var(--dark);
+    font-weight:600;font-size:17px;padding:18px 28px;border-radius:12px;text-decoration:none;
+    box-shadow:0 10px 40px rgba(95,232,215,.25);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+  .micro{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* A — centrado, headline gigante */
+  .inner{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .inner h1{font-size:clamp(30px,5.4vw,64px)}
+  .inner .sub{text-align:center}
+  .inner .meta{justify-content:center}
+
+  /* B — split con la "página" del plan */
+  #B .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  #B h1{font-size:clamp(28px,4.4vw,52px)}
+  .page{background:linear-gradient(180deg,var(--dark-3),var(--dark-2));border:1px solid var(--line);border-radius:18px;
+    padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .page .ph{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+  .page h3{margin:14px 0 18px;font-size:22px;font-weight:500}
+  .rows{display:grid;gap:10px}
+  .row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
+  .row .n{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--dark);background:var(--cyan)}
+  .row b{display:block;font-size:15px} .row span{font-size:13px;color:var(--muted)}
+
+  /* C — editorial con reloj de 2 horas */
+  #C .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  #C h1{font-size:clamp(30px,5.4vw,64px)}
+  .big2h{font-weight:300;font-size:clamp(120px,18vw,220px);line-height:.85;letter-spacing:-.06em;
+    background:linear-gradient(180deg,#fff,rgba(95,232,215,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .clock{border-left:1px solid var(--line);padding-left:32px}
+  .clock p{color:var(--soft);margin:10px 0 0;font-size:16px}
+  .ticks{display:flex;gap:6px;margin-top:22px}
+  .ticks i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .ticks i.f{background:var(--cyan)}
+
+  h1,.sub{text-wrap:balance} .nw{white-space:nowrap}
+  /* Regla L4: headlines siempre centrados */
+  #B .grid>div:first-child,#C .grid>div:first-child{text-align:center;display:flex;flex-direction:column;align-items:center}
+  #B .sub,#C .sub{text-align:center} #B .meta{justify-content:center}
+
+
+  /* ===== Cuerpo claro estilo Jeremy, cajas oscuras ===== */
+  .light{background:#fff;color:#1A2530}
+  .light .sec{border-top:0}
+  .light .sec:nth-of-type(even){box-shadow:0 0 0 100vmax #F2F4F3;clip-path:inset(0 -100vmax);background:#F2F4F3}
+  .light .sec h2{color:#0B1A22}
+  .light .sec .lead,.light .tag-step{color:#6B7785}
+  .light .card,.light .col{background:#07131A;border-color:#07131A;color:#fff}
+  .light .card p{color:rgba(255,255,255,.75)}
+  .light .col.hi{background:#07131A;border:1.5px solid var(--cyan)}
+  .light .faq div{border-color:rgba(0,0,0,.1)} .light .faq p{color:#3A4854!important}
+  .light .ph{color:#6B7785;border-color:rgba(0,0,0,.25)}
+  .light .card .ph,.light .col .ph{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.3)}
+  .light .micro{color:#6B7785}
+  .caps{text-transform:uppercase;letter-spacing:.01em}
+  .eyebrow{text-transform:none;letter-spacing:.02em;font-size:15px}
+
+  .story{max-width:620px;margin:0 auto;font-size:19px;line-height:1.7;color:#3A4854;text-wrap:pretty}
+  .story p{margin:0 0 18px}
+  .story .strong{color:#0B1A22;font-weight:500}
+  .giro{max-width:680px;margin:0 auto}
+  .giro p{font-size:19px;line-height:1.7;color:#3A4854;margin:0 0 16px;text-wrap:balance}
+  .giro .bar{width:48px;height:3px;background:var(--cyan);border-radius:2px;margin:0 auto 26px}
+
+  .sec{position:relative}
+  .guide{position:absolute;left:max(16px,calc(50% - 700px));top:76px;width:170px;z-index:2;text-align:left;font-size:12px;line-height:1.5;color:#8A949E;
+    border-left:2px solid var(--cyan);padding:2px 0 2px 10px;font-family:Inter,sans-serif}
+  .guide b{display:block;color:#5B6670;font-weight:600;margin-bottom:2px}
+  .guide i{display:block;font-style:normal;color:#A3ACB4;margin-top:4px}
+  body.noguides .guide,body.inframe .guide{display:none}
+  .guide{background:#fff;border:1px solid #E3E7EA;border-left:3px solid var(--cyan);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .light .sec:nth-of-type(even) .guide{background:#fff}
+  .cmt{position:absolute;width:200px;text-align:left;font:12px/1.5 Inter,sans-serif;color:#8A949E;background:#fff;border:1px solid #E3E7EA;border-left:3px solid var(--cyan);border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .cmt b{display:block;color:#5B6670;font-weight:600;margin-bottom:2px} .cmt i{display:block;font-style:normal;color:#A3ACB4;margin-top:4px}
+  body.noguides .cmt{display:none}
+
+  .intro{max-width:620px;margin:0 auto 28px;color:#3A4854;font-size:18px}
+  .intro p{margin:0 0 6px}
+  .ybox{max-width:640px;margin:0 auto;background:#07131A;color:rgba(255,255,255,.8);border-radius:18px;padding:34px 30px;font-size:17px;line-height:1.7}
+  .ybox p{margin:0 0 18px} .ybox .close{color:#fff;font-weight:500;margin:0}
+  .ybox .yr{font-family:var(--font,Montserrat),sans-serif;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.5);margin-bottom:18px}
+  .ybox.hi{border:1.5px solid var(--cyan);box-shadow:0 20px 60px rgba(95,232,215,.15)} .ybox.hi .yr{color:var(--cyan)}
+
+  .marker{display:block;width:130px;height:170px;margin:10px auto -140px;position:relative;z-index:3;overflow:visible}
+  .marker path{fill:none;stroke:var(--cyan);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.9;
+    filter:drop-shadow(0 0 1px rgba(20,184,166,.6))}
+
+  .ylist{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;text-align:left}
+  .ylist li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:11px 14px;line-height:1.5}
+  .ylist .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.55);margin-top:1px}
+  .ybox.hi .ylist{margin-bottom:0}
+  .ybox.hi .ylist .ic{background:var(--cyan);color:#07131A;font-weight:700}
+
+  .punch .ln{display:block}
+  .punch{max-width:none;margin:40px auto 0;color:#0B1A22;font-family:var(--font,Montserrat),sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.45;text-wrap:balance}
+  .diag{position:relative;max-width:980px;margin:0 auto;background:#07131A;border-radius:20px;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:hidden;color:#fff;text-align:center}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(95,232,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,232,215,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}
+  .rail{position:absolute;left:12%;right:12%;top:72px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan),0 0 32px rgba(95,232,215,.5)}
+  .node{position:relative;z-index:1}
+  .dotn{width:34px;height:34px;margin:0 auto 18px;border-radius:50%;border:1.5px solid var(--cyan);display:grid;place-items:center;background:#07131A;box-shadow:0 0 18px rgba(95,232,215,.55)}
+  .dotn span{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .nn{font-size:11px;letter-spacing:.2em;color:rgba(95,232,215,.7)}
+  .nt{font-family:var(--font,Montserrat),sans-serif;font-size:20px;font-weight:500;margin:4px 0 8px}
+  .node p{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.65)}
+  @media(max-width:760px){.diag{grid-template-columns:1fr;gap:30px;text-align:left;padding:36px 24px 36px 70px}
+    .rail{left:44px;right:auto;top:40px;bottom:40px;width:2px;height:auto;background:linear-gradient(180deg,transparent,var(--cyan),var(--cyan),transparent)}
+    .dotn{position:absolute;left:-43px;top:0;margin:0}}
+  /* ===== Secciones (template) ===== */
+  .sec{padding:72px 0;border-top:1px solid var(--line);text-align:center}
+  .sec h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+  .sec .lead{color:var(--muted);margin:0 auto 32px;max-width:560px;text-wrap:balance}
+  .tag-step{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .ph{color:var(--muted);border:1px dashed rgba(255,255,255,.22);border-radius:8px;padding:2px 8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto;text-align:left}
+  .col{border:1px solid var(--line);border-radius:14px;padding:22px;background:rgba(255,255,255,.02)}
+  .col.hi{border-color:var(--border-cyan);background:var(--cyan-soft)}
+  .col h3{margin:0 0 14px;font-weight:500;font-size:20px} .col.hi h3{color:var(--cyan)}
+  .col ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:0 auto;text-align:left}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:960px;margin:0 auto;text-align:left}
+  .card{border:1px solid var(--line);border-radius:14px;padding:20px;background:rgba(255,255,255,.02)}
+  .card b{display:block;font-weight:500;margin-bottom:6px} .card p{margin:0;color:var(--soft);font-size:15px}
+  .faq{max-width:680px;margin:0 auto;text-align:left}
+  .faq div{border-bottom:1px solid var(--line);padding:16px 0} .faq b{font-weight:500}
+  @media(max-width:860px){.cols,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:860px){
+    #B .grid,#C .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+    .page{transform:none}
+    .clock{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}
+    .hero{padding-top:80px}
+  }
+</style>
+</head>
+<body>
+<div class="switch">
+    <button data-d="desktop">Desktop</button><button data-d="ipad">iPad</button><button data-d="phone">Celular</button>
+  <span style="width:1px;background:var(--line);margin:4px 4px"></span>
+  <button id="gbtn" class="on">Guías</button>
+</div>
+<div id="stage" style="display:none;position:fixed;box-sizing:border-box;inset:0;z-index:8;background:#03090d;overflow:auto;padding:70px 20px 30px;text-align:center">
+  <iframe id="frame" style="border:10px solid #1b2a33;border-radius:36px;background:var(--dark);box-shadow:0 30px 80px rgba(0,0,0,.6)"></iframe>
+</div>
+<section class="variant hero on" id="A"><div class="wrap inner">
+  <span class="eyebrow"><span class="dot"></span>Workshop en vivo · Gratis</span>
+  <p class="kicker">Del caos a la claridad antes de Navidad</p>
+  <h1>Tu estrategia de 2027 completa en una sola página.</h1>
+  <p class="sub"><span class="nw">No es un webinar donde te sientas a escuchar.</span> <span class="nw">Es una sesión de trabajo real donde rediseñamos tu modelo de negocio</span> <span class="nw">para un 2027 más simple, rentable y escalable.</span> <span class="nw">Tú sales con tu año completo en una hoja.</span></p>
+  <div class="meta"><span class="chip"><b>Martes 15 de diciembre</b> · [hora]</span><span class="chip"><b>2 horas</b> en vivo por Zoom con Rodrigo</span></div>
+  <a class="cta" href="#registro">Apartar mi lugar →</a>
+  <div class="micro">Gratis · En vivo por Zoom · Sin repetición</div>
+</div></section>
+
+<div class="light"><div class="wrap">
+<section class="sec"><aside class="guide"><b>Historia · 2026</b>Dolor del año.</aside>
+  <h2>Ya sabes cómo termina este año.</h2>
+  <div class="intro"><p>Diciembre se va volando. Siempre.</p><p>Este año también prometiste que iba a ser distinto.</p><p>Seguramente tu 2026 se parece a esto:</p></div>
+  <div class="ybox"><div class="yr">2026</div><ul class="ylist">
+    <li><span class="ic">✕</span><span>En enero hiciste un plan. En febrero ya estabas apagando incendios.</span></li><li><span class="ic">✕</span><span>Lanzaste cosas nuevas sin haber terminado las anteriores.</span></li><li><span class="ic">✕</span><span>Todo dependía de ti.</span></li><li><span class="ic">✕</span><span>El negocio creció, pero te dejó agotado.</span></li><li><span class="ic">✕</span><span>Llegas a diciembre trabajando más que nunca, avanzando menos de lo que prometía el año.</span></li>
+  </ul><p class="close">El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</p></div></section>
+
+<section class="sec"><aside class="guide"><b>Giro · 2027</b>Deseo.</aside>
+  <h2>¿Y si 2027 fuera más simple?</h2>
+  <div class="ybox hi"><div class="yr">2027</div><ul class="ylist">
+    <li><span class="ic">✓</span><span>Arrancas enero con claridad, no con caos.</span></li><li><span class="ic">✓</span><span>Un modelo de negocio con menos ofertas, mejor margen y más flow.</span></li><li><span class="ic">✓</span><span>Tu año completo visualizado en una sola página, antes de que empiece.</span></li><li><span class="ic">✓</span><span>Y tú dirigiendo el negocio, no cargándolo.</span></li>
+  </ul></div>
+  <div class="punch"><span class="ln">No necesitas trabajar más.</span><span class="ln">Necesitas ver tu año completo en una sola página.</span></div>
+  <p class="intro" style="margin-top:18px">Este puede ser el año en el que cambies el caos por claridad, ritmo y crecimiento exponencial.</p></section>
+
+<section class="sec"><aside class="guide"><b>Qué va a pasar</b>Agenda por bloques con tiempos.</aside>
+  <h2>2 horas. Una hoja. Tu 2027 completo.</h2>
+  <div class="grid4" style="grid-template-columns:repeat(2,1fr);max-width:860px">
+    <div class="card"><b><span style="color:var(--cyan)">Bloque 1 · 30 min</span><br>El diagnóstico</b><p>Ponemos sobre la mesa por qué tu 2026 se sintió pesado: cuántas ofertas tienes abiertas, cuántas aportan y cuánto de tu calendario depende de ti. La mayoría descubre que su problema no es falta de oportunidades, es exceso de frentes.</p></div>
+    <div class="card"><b><span style="color:var(--cyan)">Bloque 2 · 50 min</span><br>El rediseño</b><p>Recortamos lo que no mueve la aguja y rediseñamos tu modelo alrededor de lo que sí: una oferta principal, un margen sano y un calendario que no te queme. Simple, rentable, escalable. En ese orden.</p></div>
+    <div class="card"><b><span style="color:var(--cyan)">Bloque 3 · 30 min</span><br>Tu página</b><p>Todo lo anterior lo bajamos a una sola hoja: tu 2027 completo, trimestre por trimestre, en una página que vas a mirar cada lunes.</p></div>
+    <div class="card"><b><span style="color:var(--cyan)">Bloque 4 · 10 min</span><br>Ejecutarlo sin depender de ti</b><p>El plan no vale nada si sigues siendo el cuello de botella. Te muestro cómo salir de la operación para que 2027 crezca sin que tú lo sostengas todo.</p></div>
+  </div>
+  <div class="punch"><span class="ln">Sales del Zoom con la hoja llena.</span><span class="ln">No con notas.</span></div></section>
+
+<section class="sec"><aside class="guide"><b>Para quién es</b>Calificar y descalificar.</aside>
+  <h2>Para quién es esto</h2>
+  <div class="cols">
+    <div class="col hi"><h3>Es para ti si…</h3><p style="margin:0;line-height:1.7">Facturas más de $10K USD al mes (o estás cerca), vendes tu conocimiento en tickets altos y sientes que el precio que estás pagando por crecer es demasiado alto: dispersión, operación, cansancio.</p></div>
+    <div class="col"><h3>No es para ti si…</h3><p style="margin:0;line-height:1.7;color:rgba(255,255,255,.75)">Estás empezando de cero, buscas dinero rápido o quieres un truco para viralizarte. Esto es trabajo de fondo para gente que ya tiene un negocio funcionando.</p></div>
+  </div></section>
+
+<section class="sec"><aside class="guide"><b>Quién te va a guiar</b>Pendiente: tu historia.</aside>
+  <h2>Quién te va a guiar</h2>
+  <p class="intro">Soy Rodrigo. <span class="ph">2 o 3 líneas: cuánto tiempo llevas, con quién trabajas y un resultado concreto tuyo o de un cliente.</span></p></section>
+
+<section class="sec" id="registro"><aside class="guide"><b>Antes de apartar</b>Urgencia real + formulario.</aside>
+  <h2>Lo que debes saber antes de apartar</h2>
+  <div class="faq">
+    <div><b>Es en vivo y sin repetición.</b><p style="margin:6px 0 0">Lo que pasa en ese Zoom pasa una sola vez. No hay replay ni grabación. Si no apareces, se acabó.</p></div>
+    <div><b>Martes 15 de diciembre a las [hora]. 2 horas.</b><p style="margin:6px 0 0">Trae cámara encendida y una hoja en blanco: aquí no vienes a tomar notas, vienes a trabajar.</p></div>
+    <div><b>Es gratis porque…</b><p style="margin:6px 0 0"><span class="ph">Si al final quieres que te acompañe a ejecutar el plan en 2027, lo hablamos; si no, te vas con tu año diseñado.</span></p></div>
+    <div><b>Lugares limitados.</b><p style="margin:6px 0 0">Quiero trabajar de cerca con cada quien.</p></div>
+  </div>
+  <form class="form" onsubmit="event.preventDefault()">
+    <input placeholder="Nombre"><input placeholder="Email" type="email"><input placeholder="WhatsApp">
+    <button class="cta" style="border:0;cursor:pointer;width:100%;justify-content:center">Sí, aparto mi lugar →</button>
+  </form></section>
+</div></div>
+
+<style>.form{max-width:420px;margin:36px auto 0;display:grid;gap:10px}.form input{font:16px Inter;padding:14px 16px;border-radius:10px;border:1px solid #D5DBDF;background:#fff}</style>
+
+<script>
+  const q=new URLSearchParams(location.search);
+  if(q.get('g')==='0')document.body.classList.add('noguides');
+  document.addEventListener('DOMContentLoaded',()=>{});
+  const inFrame=q.get('frame')==='1';
+  const vBtns=[...document.querySelectorAll('[data-v]')], dBtns=[...document.querySelectorAll('[data-d]')];
+  const fBtns=[...document.querySelectorAll('[data-f]')];let font=q.get('f')||'Montserrat';
+  function setFont(){document.documentElement.style.setProperty('--font',"'"+font+"'");fBtns.forEach(b=>b.classList.toggle('on',b.dataset.f===font));}
+  fBtns.forEach(b=>b.onclick=()=>{font=b.dataset.f;setFont();render()});setFont();
+  const sizes={ipad:[820,1180],phone:[390,844]};
+  let cur=(q.get('v')||'A').toUpperCase(), dev=q.get('d')||'desktop';
+  function render(){
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));
+    vBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
+    dBtns.forEach(b=>b.classList.toggle('on',b.dataset.d===dev));
+    const stage=document.getElementById('stage'), fr=document.getElementById('frame');
+    if(dev==='desktop'){stage.style.display='none';document.body.style.overflow='';}
+    else{
+      const [w,h]=sizes[dev];
+      fr.style.width=(w+20)+'px'; fr.style.height=(h+20)+'px';
+      fr.src=location.pathname+'?frame=1&v='+cur+'&f='+encodeURIComponent(font);
+      stage.style.display='block';document.body.style.overflow='hidden';
+      fr.onload=()=>{const d=fr.contentDocument;const place=()=>{stage.querySelectorAll('.cmt').forEach(c=>c.remove());
+        const fb=fr.getBoundingClientRect(),sb=stage.getBoundingClientRect();
+        d.querySelectorAll('.sec').forEach(sec=>{const g=sec.querySelector('.guide');if(!g)return;
+          const y=fb.top-sb.top+stage.scrollTop+10+sec.getBoundingClientRect().top+20;
+          if(y<fb.top-sb.top+stage.scrollTop||y>fb.bottom-sb.top+stage.scrollTop-40)return;
+          const c=document.createElement('div');c.className='cmt';c.innerHTML=g.innerHTML;
+          c.style.top=y+'px';c.style.left=(fb.right-sb.left+24)+'px';stage.appendChild(c);});};
+        place();d.addEventListener('scroll',place);window.addEventListener('resize',place);};
+    }
+    if(!inFrame) history.replaceState(null,'','?v='+cur+'&d='+dev+'&f='+encodeURIComponent(font));
+  }
+  vBtns.forEach(b=>b.onclick=()=>{cur=b.dataset.v;render()});
+  dBtns.forEach(b=>b.onclick=()=>{dev=b.dataset.d;render()});
+  if(inFrame){document.body.classList.add('inframe');document.querySelector('.switch').remove();document.getElementById('stage').remove();
+    document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===cur));}
+  else render();
+  const gb=document.getElementById('gbtn');if(gb){gb.classList.toggle('on',!document.body.classList.contains('noguides'));gb.onclick=()=>{document.body.classList.toggle('noguides');gb.classList.toggle('on');const f=document.getElementById('frame');if(f&&f.contentDocument)f.contentDocument.body.classList.toggle('noguides',document.body.classList.contains('noguides'));};}
+</script>
+</body>
+</html>
