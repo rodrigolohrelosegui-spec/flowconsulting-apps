@@ -26,6 +26,19 @@
   .pil{border:1px solid rgba(95,232,215,.3);border-radius:12px;padding:16px 10px;text-align:center;background:rgba(95,232,215,.05);font-family:Montserrat;font-size:15px}
   .pil small{display:block;font-family:Inter;font-size:10px;letter-spacing:.18em;color:rgba(95,232,215,.75);margin-bottom:4px}
   .ptitle{font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.5);text-align:center;margin-bottom:12px}
+
+  .phase{text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#14B8A6;margin-top:64px}
+  h2{margin-top:6px!important}
+  .sub{text-align:center;color:#6B7785;margin:0 0 18px;font-size:15px;line-height:1.5}
+  .wrap{max-width:900px}
+  .panel{padding:32px 24px}
+  .panel.plain::before{display:none}
+  .snow{position:relative;width:100%;max-width:640px;aspect-ratio:1;margin:0 auto}
+  .snow .rings{position:absolute;inset:14%;width:72%;height:72%}
+  .pill{position:absolute;transform:translate(-50%,-50%);width:150px;text-align:center;font-size:12.5px;padding:8px 10px;border-radius:999px;border:1px solid rgba(95,232,215,.3);background:rgba(95,232,215,.06);color:rgba(255,255,255,.85)}
+  @media(max-width:760px){.snow{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .snow .rings{position:static;width:100%;height:auto;grid-column:1/-1;inset:auto;margin-bottom:10px}
+    .pill{position:static;transform:none;width:auto}}
   .m-only{display:none}
   @media(max-width:760px){
     .row{grid-template-columns:1fr}
@@ -40,10 +53,34 @@
 </head>
 <body><div class="wrap">
 <h1>Diagramas · Workshop 2027</h1>
-<p class="lead">Basados en tus dibujos de la libreta. Estilo /ciclo. En celular el de bola de nieve se acomoda vertical.</p>
+<p class="lead">Las 3 fases del workshop, basadas en tus dibujos.</p>
+
+<!-- ============ 3 · 4Rs ============ -->
+<div class="phase">Fase 1</div><h2>4Rs para optimizar tu año usando el Ciclo de Flow</h2><p class="sub">Reflexiona tu 2026 con el modelo de las 4R.</p>
+<div class="panel">
+  <svg viewBox="0 0 800 400">
+    <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".3"/><stop offset="1" stop-color="#5FE8D7"/></linearGradient>
+      <linearGradient id="fill3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".2"/><stop offset="1" stop-color="#5FE8D7" stop-opacity="0"/></linearGradient>
+      <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5FE8D7"/></marker></defs>
+    <line x1="40" y1="360" x2="770" y2="360" stroke="rgba(255,255,255,.2)"/>
+    <path d="M40 358 C 300 350, 520 320, 640 240 S 740 110, 760 70 L 760 360 L 40 360 Z" fill="url(#fill3)"/>
+    <path class="glow" d="M40 358 C 300 350, 520 320, 640 240 S 740 110, 760 70" fill="none" stroke="url(#g3)" stroke-width="3"/>
+    <g stroke="#5FE8D7" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#ah3)" fill="none">
+      <path d="M110 70 L 140 345"/><path d="M290 70 L 270 340"/><path d="M470 70 L 420 330"/><path d="M640 70 L 560 295"/>
+    </g>
+    <g fill="#07131A" stroke="#5FE8D7" stroke-width="2" class="glow"><circle cx="140" cy="352" r="6"/><circle cx="270" cy="348" r="6"/><circle cx="420" cy="336" r="6"/><circle cx="560" cy="298" r="6"/><circle cx="760" cy="70" r="8"/></g>
+    <g text-anchor="middle">
+      <text x="110" y="40" class="lbl">01</text><text x="110" y="60" class="big">Reflexión</text>
+      <text x="290" y="40" class="lbl">02</text><text x="290" y="60" class="big">Recarga</text>
+      <text x="470" y="40" class="lbl">03</text><text x="470" y="60" class="big">Re-enfoca</text>
+      <text x="640" y="40" class="lbl">04</text><text x="640" y="60" class="big">Ritmo</text>
+    </g>
+    <text x="750" y="110" text-anchor="end" class="big" style="fill:#5FE8D7">Resultados</text><text x="750" y="132" text-anchor="end" class="big" style="fill:#5FE8D7">exponenciales</text>
+  </svg>
+</div>
 
 <!-- ============ 1 · Claridad de visión absoluta ============ -->
-<h2>Claridad de visión absoluta</h2>
+<div class="phase">Fase 2</div><h2>Claridad de visión absoluta</h2><p class="sub">Define tu visión a largo plazo.</p>
 <div class="panel"><div class="row">
   <svg viewBox="0 0 700 380">
     <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".35"/><stop offset="1" stop-color="#5FE8D7"/></linearGradient>
@@ -71,65 +108,27 @@
     </div></div>
 </div></div>
 
-<!-- ============ 2 · Bola de nieve ============ -->
-<h2>Efecto bola de nieve en tu negocio</h2>
-<div class="panel">
-  <svg class="d-only" viewBox="0 0 900 600">
-    <defs><radialGradient id="rg"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".18"/><stop offset="1" stop-color="#5FE8D7" stop-opacity="0"/></radialGradient>
-      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5FE8D7"/></marker></defs>
-    <circle cx="450" cy="300" r="230" fill="url(#rg)"/>
-    <g id="spokes" stroke="#5FE8D7" stroke-opacity=".6" stroke-width="1.5" marker-end="url(#ah)"></g>
-    <circle cx="450" cy="300" r="140" fill="#07131A" stroke="#5FE8D7" stroke-width="2" class="glow"/>
-    <circle cx="450" cy="300" r="118" fill="none" stroke="rgba(95,232,215,.3)" stroke-dasharray="4 6"/>
-    <g text-anchor="middle" font-family="Montserrat" font-size="16">
-      <text x="450" y="228">Claridad</text><text x="450" y="246" class="muted">↓</text>
-      <text x="450" y="268">Ritmo</text><text x="450" y="286" class="muted">↓</text>
-      <text x="450" y="308">Flow</text><text x="450" y="326" class="muted">↓</text>
-      <text x="450" y="348">Momentum</text><text x="450" y="366" class="muted">↓</text>
-      <text x="450" y="388" fill="#5FE8D7" style="fill:#5FE8D7">Crecimiento exponencial</text>
-    </g>
-    <g id="labels" font-size="14"></g>
+<!-- ============ Fase 3 · Bola de nieve ============ -->
+<div class="phase">Fase 3</div><h2>Efecto de bola de nieve</h2><p class="sub">Audita tu negocio y define qué tiene que ser diferente en 2027<br>para que sea el año en el que escales de forma más simple y rentable.</p>
+<div class="panel plain"><div class="snow" id="snow">
+  <svg viewBox="0 0 500 500" class="rings">
+    <circle cx="250" cy="250" r="200" fill="none" stroke="rgba(95,232,215,.14)"/>
+    <circle cx="250" cy="250" r="135" fill="none" stroke="rgba(95,232,215,.22)"/>
+    <circle cx="250" cy="250" r="70" fill="rgba(95,232,215,.06)" stroke="rgba(95,232,215,.55)" class="glow"/>
+    <text x="250" y="256" text-anchor="middle" style="font-family:Montserrat;font-size:18px;fill:#5FE8D7">Flow</text>
+    <text x="250" y="128" text-anchor="middle" style="font-size:11px;letter-spacing:.18em;fill:rgba(255,255,255,.45)">RITMO</text>
+    <text x="250" y="382" text-anchor="middle" style="font-size:11px;letter-spacing:.18em;fill:rgba(255,255,255,.45)">MOMENTUM</text>
+    <text x="250" y="63" text-anchor="middle" style="font-size:11px;letter-spacing:.18em;fill:rgba(255,255,255,.35)">CLARIDAD</text>
+    <text x="250" y="447" text-anchor="middle" style="font-size:11px;letter-spacing:.18em;fill:rgba(255,255,255,.35)">CRECIMIENTO EXPONENCIAL</text>
   </svg>
-  <div class="snow-m m-only">
-    <div class="core-m"><div>Claridad<br>↓ Ritmo<br>↓ Flow<br>↓ Momentum<br><span>Crecimiento exponencial</span></div></div>
-    <div class="areas" id="areasM"></div>
-  </div>
-</div>
-
-<!-- ============ 3 · 4Rs ============ -->
-<h2>4R para optimizar tu año con el Ciclo de Flow</h2>
-<div class="panel">
-  <svg viewBox="0 0 800 400">
-    <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".3"/><stop offset="1" stop-color="#5FE8D7"/></linearGradient>
-      <linearGradient id="fill3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FE8D7" stop-opacity=".2"/><stop offset="1" stop-color="#5FE8D7" stop-opacity="0"/></linearGradient>
-      <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5FE8D7"/></marker></defs>
-    <line x1="40" y1="360" x2="770" y2="360" stroke="rgba(255,255,255,.2)"/>
-    <path d="M40 358 C 300 350, 520 320, 640 240 S 740 110, 760 70 L 760 360 L 40 360 Z" fill="url(#fill3)"/>
-    <path class="glow" d="M40 358 C 300 350, 520 320, 640 240 S 740 110, 760 70" fill="none" stroke="url(#g3)" stroke-width="3"/>
-    <g stroke="#5FE8D7" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#ah3)" fill="none">
-      <path d="M110 70 L 140 345"/><path d="M290 70 L 270 340"/><path d="M470 70 L 420 330"/><path d="M640 70 L 560 295"/>
-    </g>
-    <g fill="#07131A" stroke="#5FE8D7" stroke-width="2" class="glow"><circle cx="140" cy="352" r="6"/><circle cx="270" cy="348" r="6"/><circle cx="420" cy="336" r="6"/><circle cx="560" cy="298" r="6"/><circle cx="760" cy="70" r="8"/></g>
-    <g text-anchor="middle">
-      <text x="110" y="40" class="lbl">01</text><text x="110" y="60" class="big">Reflexión</text>
-      <text x="290" y="40" class="lbl">02</text><text x="290" y="60" class="big">Recarga</text>
-      <text x="470" y="40" class="lbl">03</text><text x="470" y="60" class="big">Re-enfoque</text>
-      <text x="640" y="40" class="lbl">04</text><text x="640" y="60" class="big">Ritmo</text>
-    </g>
-    <text x="750" y="110" text-anchor="end" class="big" style="fill:#5FE8D7">Resultados</text><text x="750" y="132" text-anchor="end" class="big" style="fill:#5FE8D7">exponenciales</text>
-  </svg>
-</div>
+</div></div>
 
 </div>
 <script>
-const areas=["Finanzas","Equipo y proceso de ventas","Funnel y marketing","Oferta: producto y servicio","Equipo","Estado mental y emocional","Posicionamiento de marca y contenido","Estilo de vida","Tu día y semana ideal","Tu rol como founder","Resultados de clientes"];
-const sp=document.getElementById('spokes'),lb=document.getElementById('labels'),cx=450,cy=300,n=areas.length;
-areas.forEach((a,i)=>{const ang=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(ang),s=Math.sin(ang);
-  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
-  l.setAttribute('x1',cx+c*145);l.setAttribute('y1',cy+s*145);l.setAttribute('x2',cx+c*205);l.setAttribute('y2',cy+s*205);sp.appendChild(l);
-  const t=document.createElementNS('http://www.w3.org/2000/svg','text');const x=cx+c*220,y=cy+s*225+5;
-  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',Math.abs(c)<.25?'middle':(c>0?'start':'end'));t.textContent=a;lb.appendChild(t);
-  const d=document.createElement('div');d.textContent=a;document.getElementById('areasM').appendChild(d);});
+const areas=["Finanzas","Ventas","Funnel y marketing","Oferta","Equipo","Estado mental y emocional","Marca y contenido","Estilo de vida","Día y semana ideal","Tu rol como founder","Resultados de clientes"];
+const box=document.getElementById('snow'),n=areas.length;
+areas.forEach((a,i)=>{const ang=-Math.PI/2+i*2*Math.PI/n;const p=document.createElement('div');p.className='pill';p.textContent=a;
+  p.style.left=(50+Math.cos(ang)*46)+'%';p.style.top=(50+Math.sin(ang)*46)+'%';box.appendChild(p);});
 </script>
 </body>
 </html>
