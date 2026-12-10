@@ -135,13 +135,13 @@
   .punch{max-width:none;margin:40px auto 0;color:#0B1A22;font-family:var(--font,Montserrat),sans-serif;font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.45;text-wrap:balance}
 
   .cyc{text-align:center;color:#6B7785;font-size:14px;margin:-6px 0 32px}.cyc b{color:#0B1A22;font-weight:500}
-  .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1100px;margin:0 auto;text-align:left}
+  .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;max-width:1100px;margin:0 auto;text-align:left}
   .ph3{background:#07131A;color:#fff;border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
   .ph3 .pt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-  .ph3 h3{font-family:Montserrat;font-weight:500;font-size:19px;margin:8px 0 10px;line-height:1.3}
+  .ph3 h3{font-family:Montserrat;font-weight:500;font-size:19px;margin:6px 0 8px;line-height:1.3}
   .ph3 p{color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.6;margin:0 0 8px}
   .ph3 ul{margin:0 0 8px;padding-left:18px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.7}
-  .mini{margin-top:auto;padding-top:16px}
+  .mini{margin-top:14px}
   .mini svg{display:block;width:100%;height:auto;overflow:visible}.mini svg text{font-family:Inter,sans-serif;fill:#fff}
   .mini .glow{filter:drop-shadow(0 0 4px rgba(95,232,215,.9)) drop-shadow(0 0 12px rgba(95,232,215,.4))}
   .mini .lbl{font-size:8px;letter-spacing:.16em;fill:rgba(95,232,215,.8)}.mini .big{font-family:Montserrat;font-size:11px;font-weight:500}.mini .sm{font-family:Montserrat;font-size:8px;font-weight:500}
@@ -184,6 +184,8 @@
   details.qa[open] summary::after{content:"−"}
   details.qa p{margin:10px 0 0;color:#55626C;line-height:1.6}
   .disc{max-width:760px;margin:64px auto 32px;text-align:center;font-size:12px;line-height:1.6;color:#8A96A0}
+  .yr-l{font-size:12px;letter-spacing:.22em;color:#14B8A6;margin:28px 0 12px}
+  .story p{margin-bottom:18px}
   .diag{position:relative;max-width:980px;margin:0 auto;background:#07131A;border-radius:20px;padding:56px 28px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:hidden;color:#fff;text-align:center}
   .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(95,232,215,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,232,215,.06) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}
   .rail{position:absolute;left:12%;right:12%;top:72px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);box-shadow:0 0 14px var(--cyan),0 0 32px rgba(95,232,215,.5)}
@@ -278,8 +280,9 @@
 
 <!-- ===== Flow común a A/B/C (template para llenar) ===== -->
 <div class="light"><div class="wrap">
-<section class="sec"><aside class="guide"><b>Historia · 2026 → 2027</b>Narrativa corrida estilo Scalable: párrafos cortos, sin cajas ni iconos.</aside>
-  <h2>Ya sabes cómo termina este año.</h2>
+<section class="sec"><aside class="guide"><b>Historia · 2026 → 2027</b>Un solo título; texto de 2026 y luego 2027.</aside>
+  <h2>Que tu 2027 no sea otro 2026<br>con un número más.</h2>
+  <div class="yr-l">2026</div>
   <div class="story">
     <p>Diciembre se va volando. Siempre.<br>Este año también prometiste que iba a ser distinto.</p>
     <p>En enero hiciste un plan.<br>En febrero ya estabas apagando incendios.<br>A mitad de año, el plan estaba en un cajón.</p>
@@ -287,11 +290,8 @@
     <p>Llegas a diciembre con la sensación<br>de que trabajaste mucho y avanzaste poco.<br>Te prometes que el próximo año será distinto.<br>Y enero llega igual de rápido.</p>
     <p class="turn">El problema no fue falta de esfuerzo.<br>Fue falta de claridad.</p>
   </div>
-</section>
-
-<section class="sec"><aside class="guide"><b>Giro · 2027</b>Abre la posibilidad.</aside>
-  <h2>Pero 2027 puede ser diferente.</h2>
-  <div class="story">
+  <div class="yr-l">2027</div>
+  <div class="story"><p class="turn" style="margin-top:0">Pero 2027 puede ser diferente.</p>
     <p>Puedes arrancar enero con claridad, no con caos.<br>Con un 2027 más simple.</p>
     <p>No necesitas trabajar más.<br>Necesitas entender cómo escalar tu negocio<br>visualizando tu año completo en una sola página.</p>
   </div>
@@ -361,7 +361,7 @@
     <p>Soy Rodrigo Lohr, fundador de Flow Consulting.<br>Desde 2014 acompaño a founders, emprendedores<br>y dueños de negocio a construir empresas más simples.</p>
     <p>Durante años yo también confundí crecer con hacer más.<br>Funcionó, hasta que me costó la energía, la claridad<br>y buena parte de mi vida.</p>
     <p>Lo que aprendí saliendo de ahí es lo que hoy enseño:<br>un negocio más simple puede crecer más,<br>con más paz y más libertad.</p>
-    <p class="turn">No te pido que me creas.<br>Escucha a mis clientes.</p>
+    <p class="turn">Pero no me creas a mí,<br>mejor escucha a mis clientes:</p>
   </div></section>
 
 <section class="sec"><aside class="guide"><b>Prueba</b>Highlights de 1 min + handle de IG.</aside>
