@@ -1,0 +1,75 @@
+/* Workshop 2027 · capa de diseño (dic-2026, Rodrigo).
+   Va encima de estilos.css: solo cambia el look. No toca el formulario,
+   los pasos (data-paso) ni nada que use plan27.js. */
+
+/* Títulos delgados, estilo Qoves */
+.portada h1,.seccion h2,.golpe{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:-.03em}
+.portada h1{font-size:clamp(30px,5vw,60px);line-height:1.05}
+.portada h1[data-v=b]{font-size:clamp(28px,4.6vw,56px)}
+.portada h1 .g{display:block;color:rgba(255,255,255,.55)}
+.seccion h2{font-size:clamp(26px,3.4vw,42px);line-height:1.12}
+.golpe{font-size:clamp(20px,2.4vw,28px);line-height:1.35}
+
+/* Botón: aqua arriba, negro abajo, en píldora */
+.boton{border-radius:999px;border:1px solid rgba(0,0,0,.55);background:linear-gradient(180deg,#6AAFB5 0%,#3E7D84 45%,#0E1A1E 100%);color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:16px;min-height:52px;padding:0 30px;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.3);transition:filter .2s,box-shadow .2s}
+.boton:hover{filter:brightness(1.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 24px rgba(0,0,0,.35),0 0 18px rgba(106,175,181,.35)}
+.boton:active{filter:brightness(.92)}
+
+/* Historia: misma letra, renglón por idea */
+.historia p{font-size:19px;line-height:1.6}
+@media(max-width:600px){.historia p{font-size:17px}.historia br{display:none}}
+
+/* Quién soy: fondo negro de orilla a orilla, iPhones en fila + bio */
+.secDark{background:#081114;color:#fff}
+.secDark h2{color:#fff}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;max-width:980px;margin:24px auto 0;text-align:left}
+.bio-tx p{font-size:18px;line-height:1.55;color:rgba(255,255,255,.82);margin:0 0 14px;white-space:nowrap}
+.bio-tx p.turn{font-size:18px;font-weight:400;font-family:Inter,sans-serif;color:rgba(255,255,255,.82);margin-top:0}
+.phMq-w{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.phMq-t{display:flex;gap:24px;width:max-content;animation:p27der 50s linear infinite;will-change:transform}
+.mqp{position:relative;flex:none;width:150px;height:325px;border-radius:28px;background:#05090B;padding:6px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.5)}
+.mqp:before{content:"";position:absolute;top:11px;left:50%;width:48px;height:14px;margin-left:-24px;border-radius:20px;background:#05090B;z-index:3}
+.mqp>video{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block}
+.slides{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#111}
+.slides img,.slides video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transition:opacity .8s ease}
+.slides .on{opacity:1;z-index:2}
+.slides .prev{opacity:1;z-index:1;transition:none}
+.slides img.on{animation:p27kb 2.6s ease-out both}
+.slides img.fitw{inset:auto;left:0;top:50%;height:auto;object-fit:fill;transform:translateY(-50%)!important;animation:none!important}
+.slides:has(img.fitw.on){background:#000}
+.slides img.zin{transform-origin:50% 45%}
+.slides img.zin.on{animation:p27zin 4.2s ease-out both}
+@keyframes p27kb{from{transform:scale(1.04)}to{transform:scale(1.1)}}
+@keyframes p27zin{from{transform:scale(1)}to{transform:scale(1.16)}}
+@keyframes p27der{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes p27izq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:860px){.bio{grid-template-columns:1fr;gap:28px;text-align:center}.bio-tx p{white-space:normal;font-size:15px}.phMq-w{-webkit-mask-image:none;mask-image:none}.mqp{width:136px;height:294px}}
+
+/* Clientes: título + una fila de fotos (corre al revés que los iPhones) */
+.eRows{margin:0 0 34px}
+.eRowsH span{color:#8A96A0}
+.rowW{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rowT{display:flex;gap:12px;width:max-content;animation:p27izq 45s linear infinite;will-change:transform}
+.rowT figure{margin:0;position:relative;flex:none}
+.rowT img{height:260px;width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.rowT figcaption{position:absolute;left:10px;bottom:8px;font-size:14px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media(max-width:700px){.rowT img{height:190px}.rowW{-webkit-mask-image:none;mask-image:none}}
+
+/* Nombre y nicho en cada testimonio */
+.who{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;padding:2px 4px;line-height:1.3;text-align:left}
+.who b{font-weight:500;font-size:14px;color:#fff}
+.who span{font-size:14px;color:rgba(255,255,255,.5)}
+.who span:before{content:"· "}
+
+/* Logos */
+.logos{margin:44px auto 0;max-width:1040px;text-align:center}
+.logos p{font-size:14px;color:#6B7785;margin:0 0 18px}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-t{display:flex;align-items:center;gap:56px;width:max-content;animation:p27izq 40s linear infinite}
+.mq-t img{height:44px;width:auto;filter:brightness(0);opacity:.45}
+
+/* Aparecer al hacer scroll */
+.rv{opacity:.12;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){.phMq-t,.rowT,.mq-t{animation:none}.rv{opacity:1;transform:none}}
