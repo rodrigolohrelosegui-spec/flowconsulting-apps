@@ -264,7 +264,7 @@
   .heroD .dKick{font-size:14px;color:rgba(255,255,255,.75);margin:0 0 22px}
   .heroD h1{font-family:Inter,sans-serif!important;font-weight:400!important;font-size:clamp(38px,5vw,66px)!important;letter-spacing:-.035em;line-height:1.05;color:#fff;margin:0 0 22px;text-align:left}
   .heroD h1 .g{color:rgba(255,255,255,.55)}
-  .heroD .dSub{font-size:16px;line-height:1.55;color:rgba(255,255,255,.7);margin:0 0 30px;max-width:520px}
+  .heroD .dSub{font-size:16px;line-height:1.55;color:rgba(255,255,255,.7);margin:0 0 30px;max-width:640px}
   .heroD .dBtns{display:flex;gap:10px;flex-wrap:wrap}
   .heroD .dFeat{display:flex;margin-top:72px;padding-top:0}
   .heroD .dFeat div{padding:0 26px;border-left:1px solid rgba(255,255,255,.22)}
@@ -521,10 +521,9 @@
 <!-- Mismo flow en A/B/C: solo cambia el copy -->
 <section class="variant hero heroD" id="D"><div class="dbg"></div><svg class="dWaves" viewBox="0 0 1800 900" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(95,232,215,.10)" stroke-width="1"><path d="M-100 300 C 300 180, 700 460, 1100 300 S 1700 200, 1900 320" /><path d="M-100 326 C 300 210, 700 478, 1100 322 S 1700 228, 1900 340" /><path d="M-100 352 C 300 240, 700 496, 1100 344 S 1700 256, 1900 360" /><path d="M-100 378 C 300 270, 700 514, 1100 366 S 1700 284, 1900 380" /><path d="M-100 404 C 300 300, 700 532, 1100 388 S 1700 312, 1900 400" /><path d="M-100 430 C 300 330, 700 550, 1100 410 S 1700 340, 1900 420" /><path d="M-100 456 C 300 360, 700 568, 1100 432 S 1700 368, 1900 440" /><path d="M-100 482 C 300 390, 700 586, 1100 454 S 1700 396, 1900 460" /><path d="M-100 508 C 300 420, 700 604, 1100 476 S 1700 424, 1900 480" /><path d="M-100 534 C 300 450, 700 622, 1100 498 S 1700 452, 1900 500" /><path d="M-100 560 C 300 480, 700 640, 1100 520 S 1700 480, 1900 520" /><path d="M-100 586 C 300 510, 700 658, 1100 542 S 1700 508, 1900 540" /><path d="M-100 612 C 300 540, 700 676, 1100 564 S 1700 536, 1900 560" /><path d="M-100 638 C 300 570, 700 694, 1100 586 S 1700 564, 1900 580" /></g></svg><div class="wrap dIn">
   <p class="dKick">Workshop en vivo · Martes 15 dic · 11 am CDMX</p>
-  <h1>Tu estrategia de 2027<br><span class="g">en una sola página.</span></h1>
-  <p class="dSub">Dos horas en vivo conmigo para rediseñar tu modelo de negocio <br>y arrancar un 2027 más simple, rentable y escalable.</p>
+  <h1>Tu estrategia de 2027<br><span class="g">completa en una sola página.</span></h1>
+  <p class="dSub">No es un webinar. Es una sesión de trabajo real conmigo<br>donde rediseñamos tu modelo de negocio<br>para un 2027 más simple, rentable y escalable.</p>
   <div class="dBtns"><a class="cta" href="#registro">Apartar mi lugar</a><a class="ghost" href="#fases">Cómo funciona</a></div>
-  <div class="dFeat"><div><b>Gratis</b><span>Sin costo, sin trampa</span></div><div><b>En vivo</b><span>2 horas por Zoom</span></div><div><b>Sin repetición</b><span>No se graba</span></div></div>
 </div></section>
 
 <section class="variant hero" id="A"><div class="wrap inner">
@@ -677,7 +676,7 @@
   function setFont(){document.documentElement.style.setProperty('--font',"'"+font+"'");fBtns.forEach(b=>b.classList.toggle('on',b.dataset.f===font));}
   fBtns.forEach(b=>b.onclick=()=>{font=b.dataset.f;setFont();render()});setFont();
   const sizes={ipad:[820,1180],phone:[390,844]};
-  let cur=('A').toUpperCase(), dev=q.get('d')||'desktop';
+  let cur=('D').toUpperCase(), dev=q.get('d')||'desktop';
   function render(){
     document.querySelectorAll('.variant').forEach(s=>s.classList.toggle('on',s.id===(cur==='E'?'D':cur)));document.body.classList.toggle('vD',cur==='D'||cur==='E');document.body.classList.toggle('vE',cur==='E');
     vBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===cur));
