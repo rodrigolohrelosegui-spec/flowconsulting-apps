@@ -83,7 +83,15 @@ details.grupo[open]>summary:before{content:"–"}
 .tr details[open] summary:before{content:"–"}
 .tr details p{margin-top:8px;font-size:14px;color:var(--soft)}
 .sug{color:rgba(255,255,255,.4)}
-@media(max-width:700px){.tr{grid-template-columns:1.6fr 1fr 1fr 1fr}.tr>div{padding:10px 8px;font-size:13px}}
+@media(max-width:700px){
+.tr{grid-template-columns:1fr 1fr 1fr}
+.tr>div:first-child{grid-column:1/-1;padding:14px 14px 4px}
+.tr>div:not(:first-child){padding:6px 6px 14px;font-size:14px}
+.tr.h>div:first-child{display:none}
+.tr.h>div{padding:14px 6px!important;font-size:13px}
+.tr.p>div:first-child{padding-bottom:0}
+.rec{font-size:11.5px}.nw{white-space:normal}
+}
 .en{display:block;color:#fff;font-weight:500;text-wrap:balance}.ed{text-wrap:pretty;display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--muted)}.rec{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:#fff}.nw{display:block;white-space:nowrap}
 /* Brand guidelines Flow Consulting: L4 headlines centrados, L5/L9 colometría, L7 headline en blanco */
 h1,h2,h3,li,.ed,.rec{text-wrap:balance}
@@ -96,7 +104,7 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
 .faq details[open] summary:after{content:"–"}
 .faq .r{padding:0 22px 20px;font-size:15.5px;text-wrap:pretty}
 .faq .r p+p{margin-top:8px}
-.pcgrid{background:#050E13;border-radius:20px;padding:22px;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.pcgrid{background:#050E13;border-radius:20px;padding:22px;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
 .pcc .pni{display:block;text-align:center;color:#fff;text-transform:uppercase;font-size:14px;line-height:1.35;margin-top:14px;text-wrap:balance}
 .pcc .ig{display:block;width:100%;height:auto;margin-top:10px}
 .intro{margin-top:12px;font-size:17px;max-width:760px;text-wrap:pretty}
@@ -105,35 +113,53 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
 .disc p{font-size:15px;margin-top:12px;max-width:780px;color:var(--soft);text-wrap:pretty}
 .wa{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 20px;border:1px solid rgba(95,232,215,.35);border-radius:12px;color:var(--soft);font-size:15px;text-decoration:none}
 .wa svg{width:18px;height:18px;fill:var(--cyan)}
-.wa-mini{position:fixed;top:16px;right:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(95,232,215,.35);border-radius:999px;background:rgba(7,19,26,.85);backdrop-filter:blur(6px);color:var(--soft);font-size:13px;text-decoration:none}.wa-mini svg{width:14px;height:14px;fill:var(--cyan)}</style>
+.wa-mini{position:fixed;top:16px;right:18px;z-index:40;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid rgba(95,232,215,.35);border-radius:999px;background:rgba(7,19,26,.85);backdrop-filter:blur(6px);color:var(--soft);font-size:13px;text-decoration:none}.wa-mini svg{width:14px;height:14px;fill:var(--cyan)}.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:rgba(7,19,26,.88);backdrop-filter:blur(8px)}
+.topin{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:6px}
+.top .marca{font:400 14px Montserrat;color:var(--muted);letter-spacing:.03em;margin-right:14px;white-space:nowrap}
+.fases{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.fases::-webkit-scrollbar{display:none}
+.fase{font-size:13.5px;color:var(--muted);padding:7px 12px;border-radius:8px;white-space:nowrap;text-decoration:none;transition:.2s}
+.fase:hover{color:#fff}.fase.on{color:var(--cyan);background:rgba(95,232,215,.10)}
+.top .wa-mini{position:static;margin-left:8px;white-space:nowrap;background:none}
+section{scroll-margin-top:72px}
+@media(max-width:800px){.top .marca{display:none}.top .wa-mini{font-size:0;padding:8px}.top .wa-mini svg{width:16px;height:16px}}
+@media(max-width:700px){
+.wrap{padding:0 16px}
+.pcgrid{padding:12px;gap:18px}
+.cs-grid{padding:0 12px 14px}
+.caso{flex-direction:column;align-items:flex-start}
+.fila{padding:12px 14px;grid-template-columns:1fr .7fr 1.2fr}.fila .res{font-size:17px}
+.it p br,.fondo p br,.big br{display:none}
+img{max-width:100%}
+}@media(max-width:700px){.nw{white-space:normal!important}.tr.p>div{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}.rec{font-size:11px!important}header p br{display:none}}.big em{white-space:nowrap}</style>
 </head>
 <body>
-<a class="wa-mini" href="https://wa.me/525559661808?text=Hola%20Rodrigo%2C%20tengo%20una%20pregunta%20sobre%20la%20propuesta%20de%20Alma%20Consciente." target="_blank" rel="noopener" aria-label="Escribirle a Rodrigo por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8z"/></svg>Escribe o llama a Rodrigo por WhatsApp</a>
+<nav class="top"><div class="topin"><span class="marca">FLOW CONSULTING</span><div class="fases"><a class="fase" href="#diagnostico">Diagnóstico</a><a class="fase" href="#objetivo">Objetivo</a><a class="fase" href="#roadmap">Roadmap</a><a class="fase" href="#proyecciones">Proyecciones</a><a class="fase" href="#entregables">Entregables e inversión</a><a class="fase" href="#casos">Casos de estudio</a></div><a class="wa-mini" href="https://wa.me/525559661808?text=Hola%20Rodrigo%2C%20tengo%20una%20pregunta%20sobre%20la%20propuesta%20de%20Alma%20Consciente." target="_blank" rel="noopener" aria-label="Escribirle a Rodrigo por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8z"/></svg>Escribe o llama a Rodrigo por WhatsApp</a></div></nav>
+
 <header><div class="wrap">
-  <div class="brand">FLOW CONSULTING</div>
+  
   <div class="kick" style="margin-top:40px">Propuesta para Alma Consciente</div>
-  <h1>Consultoría 1:1 para escalar<br>Alma Consciente a 12MDP anuales</h1>
-  <p style="margin-top:14px;font-size:19px;color:var(--soft)">sin sacrificar la calma, el placer y el gozo<br>con los que hoy se trabaja.</p>
+  <h1>Consultoría 1:1 para escalar <br>Alma Consciente a 12MDP anuales</h1>
+  <p style="margin-top:14px;font-size:19px;color:var(--soft)">sin sacrificar la calma, el placer y el gozo <br class="m">con los que hoy se trabaja.</p>
 </div></header>
 
 <main><div class="wrap">
 
-<section>
+<section id="diagnostico">
   <div class="kick">01 · Diagnóstico de la situación actual</div>
   <h2>La problemática #1 en Alma Consciente hoy es la pauta.</h2>
-  <p class="big">Cada clienta del bootcamp cuesta <em>$45–50 USD</em><br>y los lanzamientos se quedan en <em>400–500 registradas</em>,<br>cuando la meta es 1,000.</p>
+  <p class="big">Cada clienta del bootcamp cuesta <em>$45–50 USD</em> <br>y los lanzamientos se quedan en <em>400–500 registradas</em>, <br>cuando la meta es 1,000.</p>
   <div class="items">
-    <div class="it"><h3>El mensaje no está llegando a las personas correctas</h3><p>La audiencia existe y la autoridad también,<br>pero el mensaje no se expande y no queda claro por qué.</p></div>
+    <div class="it"><h3>El mensaje no está llegando a las personas correctas</h3><p>La audiencia existe y la autoridad también, <br>pero el mensaje no se expande y no queda claro por qué.</p></div>
     <div class="it"><h3>Ya se probó agencia, equipo in-house y varios estrategas</h3><p>Cada cambio de estratega ha traído el mismo resultado: el costo por clienta sigue alto.</p></div>
-    <div class="it"><h3>Escalar la pauta con ese costo baja la rentabilidad</h3><p>Llegar a 1,000 registradas con el costo actual<br>significaría unos $40,000 USD de pauta<br>y un lanzamiento con rentabilidad muy baja.</p></div>
-    <div class="it"><h3>Lo que esto podría estar costando</h3><p>Esto potencialmente podría estar causando una pérdida importante por lanzamiento,<br>entre clientas que no llegan a la academia y presupuesto de pauta que no regresa.</p></div>
+    <div class="it"><h3>Escalar la pauta con ese costo baja la rentabilidad</h3><p>Llegar a 1,000 registradas con el costo actual <br>significaría unos $40,000 USD de pauta <br>y un lanzamiento con rentabilidad muy baja.</p></div>
+    <div class="it"><h3>Lo que esto podría estar costando</h3><p>Esto potencialmente podría estar causando una pérdida importante por lanzamiento, <br>entre clientas que no llegan a la academia y presupuesto de pauta que no regresa.</p></div>
   </div>
-  <div class="fondo"><h3>El problema de fondo</h3><p>El costo de adquisición no es tan alto si después existe en qué monetizar a cada clienta.<br>Hoy no hay una oferta high ticket evergreen detrás del bootcamp y la academia:<br>la pauta se mide contra un producto de $28 USD, y así nunca va a dar los números.</p></div>
+  <div class="fondo"><h3>El problema de fondo</h3><p>El costo de adquisición no es tan alto si después existe en qué monetizar a cada clienta. <br>Hoy no hay una oferta high ticket evergreen detrás del bootcamp y la academia: <br>la pauta se mide contra un producto de $28 USD, y así nunca va a dar los números.</p></div>
 </section>
 
-<section>
+<section id="objetivo">
   <div class="kick">02 · Objetivo de la consultoría</div>
-  <h2>Llevar a Alma Consciente a escalar a $12 MDP anuales de ganancia<br>a través de optimizar sus ángulos de comunicación, bootcamp<br>y diseñar oferta high ticket evergreen.</h2>
+  <h2>Llevar a Alma Consciente a escalar a $12 MDP anuales de ganancia <br>a través de optimizar sus ángulos de comunicación, bootcamp <br>y diseñar oferta high ticket evergreen.</h2>
   <div class="items">
     <div class="it"><h3>Crear fácilmente, tranquilamente, facturar relajadamente</h3><p>Crecer con objetivos de facturación amables, sin sacrificar la calma, el placer y el gozo con los que hoy se trabaja.</p></div>
     <div class="it"><h3>Cuidar la rentabilidad</h3><p>Que crecer no signifique lanzamientos con rentabilidad baja ni pauta sin tope.</p></div>
@@ -142,7 +168,7 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
   </div>
 </section>
 
-<section>
+<section id="roadmap">
   <div class="kick">03 · Roadmap de implementación</div>
   <div class="items">
     <div class="it"><h3>1. Diagnóstico de pauta</h3><p>Revisar campañas y funnel para encontrar lo que hoy no se está viendo, antes de que arranque la pauta el 11 de enero.</p></div>
@@ -153,7 +179,7 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
   <div class="grupos"><details class="grupo"><summary>Casos de optimización de lanzamientos al ajustar mensaje y ángulos de comunicación <span class="c">2</span></summary><div class="cs-grid"><a class="cs" href="#" data-h="" data-seg="[[5.7,16.4],[313.3,365],[369.7,386.2]]" data-start="17" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/84cd92fe-4842-41f6-b158-3f9276dab134.mp4"><span class="th"><img src="assets/9-3835569.webp" alt="Omar Cabrera" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Omar Cabrera</span><span class="ni">Nicho: Consultoría de Procesos B2B</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/153275a4-9fbe-4d5a-92fc-512fa058bc08.mp4"><span class="th"><img src="assets/Thumbnail_Actualizado_Daniel_Marcos-7109038.webp" alt="Daniel Marcos" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Daniel Marcos</span><span class="ni">Nicho: Consultoría de Negocios</span></a></div></details><details class="grupo"><summary>Casos de optimización de negocios al crear una oferta high ticket <span class="c">2</span></summary><div class="cs-grid"><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/81a3c718-b42d-455d-bfbe-fad5959e98a2.mp4"><span class="th"><img src="assets/29-3944945.webp" alt="Maryell Cisneros" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Maryell Cisneros</span><span class="ni">Nicho: Espiritualidad y Transición de Carrera</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/a7371a2f-822f-4dde-8d6f-ca838fde71b1.mp4"><span class="th"><img src="assets/Thumnail_actualizado-7108948.webp" alt="Mary Carmen Mejía" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Mary Carmen Mejía</span><span class="ni">Nicho: Psicología y Relaciones de Pareja</span></a></div></details><details class="grupo"><summary>Casos de simplificación de vida y negocio al cambiar lanzamientos por evergreen high ticket <span class="c">5</span></summary><div class="cs-grid"><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/060b74b7-243e-4db2-afc1-8a2fc143fcba.mp4"><span class="th"><img src="assets/3-3827186.webp" alt="Erika Herrera" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Erika Herrera</span><span class="ni">Nicho: Consultoría para Odontólogos</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/cd65d34c-a535-42ee-b98d-4144699285e1.mp4"><span class="th"><img src="assets/36-3944945.webp" alt="Joao Guerra" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Joao Guerra</span><span class="ni">Nicho: Cardiología y Consultoría para Doctores</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/c9dda326-497d-48af-870f-7e1fe7c8ac2d.mp4"><span class="th"><img src="assets/15-3944944.webp" alt="Andrés Mora" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Andrés Mora</span><span class="ni">Nicho: Academia de Arte e Ilustración</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/55b85151-9333-4c66-8312-0e0745d145f6.mp4"><span class="th"><img src="assets/Case_Studies_-_Thumbnails_Youtube_y_Website_1-3945591.webp" alt="Andrés Mora · Round 3" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Andrés Mora · Round 3</span><span class="ni">Nicho: Academia de Arte e Ilustración</span></a><a class="cs" href="#" data-h="" data-c="https://assets.cdn.filesafe.space/xpvKFCfHQyDkAFppM3tp/media/6c058064-bbb9-4eda-bdf0-4909f7ce2db0.mp4"><span class="th"><img src="assets/19-3944944.webp" alt="Julio Iero" decoding="async"><span class="pl"><i></i></span></span><span class="nm">Julio Iero</span><span class="ni">Nicho: Agencia de Marketing</span></a></div></details></div>
 </section>
 
-<section>
+<section id="proyecciones">
   <div class="kick">04 · Proyecciones de Ventas y ROI</div>
   <p style="margin-top:14px">Escenario: oferta high ticket de $7,777 USD y 12 llamadas de venta al mes (3 a la semana).</p>
   <div class="tabla">
@@ -163,12 +189,12 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
     <div class="fila"><div>La mitad</div><div>6</div><div class="res">$46,662 USD</div></div>
   </div>
   <div class="caso">
-    <div><b style="color:#fff;font-weight:500">Ejemplo real · Mary Carmen</b><br>Experta que pasó de números rojos y 7 personas en su equipo vendiendo cursos online<br>a facturar $60K USD al mes con +80% de ganancia y una sola asistente virtual.</div>
+    <div><b style="color:#fff;font-weight:500">Ejemplo real · Mary Carmen</b> <br>Experta que pasó de números rojos y 7 personas en su equipo vendiendo cursos online <br>a facturar $60K USD al mes con +80% de ganancia y una sola asistente virtual.</div>
     <a href="https://flowconsulting.co/lifestyle" target="_blank" rel="noopener">Ver el caso ↗</a>
   </div>
 </section>
 
-<section>
+<section id="entregables">
   <div class="kick">05 · Entregables e inversión</div>
   <div class="tb">
     <div class="tr h"><div>Entregable</div><div><small>Opción 1</small>Medio día</div><div><small>Opción 2</small>Día completo</div><div><small>Opción 3</small>Dos días</div></div><div class="tr"><div><b class="en">SOP de Arquitectura de Narrativa</b><span class="ed">Para llenar previo a la sesión.</span></div><div>✓</div><div>✓</div><div>✓</div></div>
@@ -178,7 +204,7 @@ h1,h2,h3,li,.ed,.rec{text-wrap:balance}
   
 </section>
 
-<section>
+<section id="casos">
   <div class="kick">06 · Casos de estudio</div>
   <h2>Casos de estudio</h2>
   <p class="intro">El resumen de cada caso está en los primeros 3 minutos de cada video. La mejor manera de saber cómo es trabajar con Flow Consulting es escuchar a quienes estuvieron en su lugar hace unos meses.</p>
@@ -218,6 +244,32 @@ vv.addEventListener('ended',()=>{if(full){const f=full;full='';play(f,'Caso de e
 function cerrar(){vv.pause();segs=null;vv.removeAttribute('src');vv.load();vm.classList.remove('on');}
 vm.querySelector('.x').onclick=cerrar; vm.addEventListener('click',e=>{if(e.target===vm)cerrar();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+</script>
+<script>
+// Índice: resalta la sección visible
+const fl=[...document.querySelectorAll('.fase')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fl.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(x=>io.observe(x));
+// Registro de visitas (Supabase de Rodrigo, tabla propuesta_visitas): ciudad, dispositivo, secciones vistas y casos reproducidos
+(function(){
+  if(location.protocol==='file:')return;
+  const URL='https://qdbowfkoidnefvabuybf.supabase.co/rest/v1/propuesta_visitas',KEY='sb_publishable_A9k3MC0PDz2zoyh3L41iuQ_UBSiNdkN',PAG='alma-consciente';
+  let vid=localStorage.getItem('fc_vid'); if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('fc_vid',vid);}
+  const ua=navigator.userAgent, disp=/iPhone|Android.*Mobile/.test(ua)?'celular':/iPad|Android/.test(ua)?'tablet':'computadora';
+  const nav=/Edg/.test(ua)?'Edge':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':/Firefox/.test(ua)?'Firefox':'otro';
+  const sis=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Mac/.test(ua)?'Mac':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':'';
+  let geo={};
+  const send=(evento,detalle)=>fetch(URL,{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({pagina:PAG,evento,detalle:detalle||null,visitante:vid,ciudad:geo.city||null,region:geo.region||null,pais:geo.country_name||null,dispositivo:(sis+' '+disp).trim(),navegador:nav,referrer:document.referrer||null})}).catch(()=>{});
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{geo=j||{};}).catch(()=>{}).finally(()=>{
+    send('visita');
+    const vistas=new Set();
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vistas.has(e.target.id)){vistas.add(e.target.id);send('seccion',e.target.id);}}),{threshold:.35});
+    document.querySelectorAll('section[id]').forEach(x=>so.observe(x));
+    document.querySelectorAll('a.cs').forEach(a=>a.addEventListener('click',()=>send('caso',((a.querySelector('.pni,.nm')||{}).textContent||'').trim())));
+    document.querySelectorAll('a.wa,a.wa-mini').forEach(a=>a.addEventListener('click',()=>send('whatsapp')));
+  });
+})();
+
 </script>
 </body>
 </html>
